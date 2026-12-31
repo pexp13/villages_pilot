@@ -1,0 +1,12 @@
+regime,lags,pairs,agents,top1,chance,rank_pct
+both before June 2026,1-2,151,21,0.755,0.091,0.042
+both before June 2026,3-4,91,15,0.703,0.088,0.06
+both before June 2026,5-6,49,10,0.612,0.086,0.12
+both before June 2026,7-12,29,6,0.517,0.083,0.176
+both from July 2026,1-2,250,46,0.428,0.027,0.119
+both from July 2026,3-4,118,35,0.28,0.024,0.179
+both from July 2026,5-6,20,20,0.15,0.023,0.185
+crossing,1-2,80,18,0.5,0.043,0.11
+crossing,3-4,114,19,0.342,0.038,0.166
+crossing,5-6,138,19,0.246,0.032,0.203
+crossing,7-12,215,17,0.153,0.03,0.228

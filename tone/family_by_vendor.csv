@@ -1,0 +1,10 @@
+window,vendor,own_n,other_n,own_share,expected_share,warm_own,warm_other
+personal,Anthropic,278,1370,0.169,0.278,0.471,0.547
+personal,OpenAI,267,757,0.261,0.15,0.562,0.487
+personal,Google,98,1167,0.077,0.17,0.898,0.768
+census,Anthropic,845,388,0.685,0.64,0.104,0.147
+census,OpenAI,152,609,0.2,0.133,0.342,0.169
+joy,Anthropic,481,1094,0.305,0.251,0.605,0.758
+joy,OpenAI,2030,2103,0.491,0.353,0.654,0.579
+joy,Google,141,558,0.202,0.13,0.823,0.754
+presents,Anthropic,41,204,0.167,0.19,0.634,0.603
