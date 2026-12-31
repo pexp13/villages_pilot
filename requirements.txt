@@ -2,3 +2,5 @@ pandas
 tabulate
 matplotlib
 huggingface_hub
+scipy
+vaderSentiment
