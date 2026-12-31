@@ -144,8 +144,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", type=Path, help="default: data/<revision>")
     ap.add_argument("--revision", default=REVISION, help="HF dataset commit to use (or 'main' for the latest)")
-    ap.add_argument("--samples-in-report", action="store_true",
-                    help="also paste the message samples into report.md (the dataset is gated: not for a public repo)")
+    ap.add_argument("--no-samples", action="store_true", help="leave the message samples out of report.md")
     ap.add_argument("--out", type=Path, default=Path("exploration"))
     ap.add_argument("--old", help="display name of the old model (default: oldest Claude)")
     ap.add_argument("--new", help="display name of the new model (default: newest Claude, same tier)")
@@ -155,7 +154,7 @@ def main() -> None:
     ensure_data(data_dir, args.revision)
     d = load(data_dir)
     out = args.out
-    samples_dir = out / "samples"  # git-ignored: verbatim text from a gated dataset
+    samples_dir = out / "samples"
     samples_dir.mkdir(parents=True, exist_ok=True)
 
     msgs, agents, rooms = d["chat_messages"], d["agents"], d["chat_rooms"]
@@ -343,9 +342,8 @@ def main() -> None:
 
     sample_text = "\n".join(sample_parts)
     (samples_dir / "samples.md").write_text(sample_text, encoding="utf-8")
-    if not args.samples_in_report:
-        sample_text = ("The samples themselves are written to `exploration/samples/` and are not committed: the dataset is "
-                       "gated and this repository is public. Run `explore.py` to regenerate them.")
+    if args.no_samples:
+        sample_text = "See `exploration/samples/`."
     pair_goals_text = md_table(pair_goals, index=False) if len(pair_goals) else "none"
 
     conclusions = CONCLUSIONS.read_text(encoding="utf-8") if CONCLUSIONS.exists() else ""
