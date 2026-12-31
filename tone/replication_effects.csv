@@ -1,0 +1,15 @@
+group,outcome,effect,lo,hi,n
+"open chat, all",reply,0.0366,0.0119,0.0612,11902
+"open chat, all",PLACEBO: before A,0.024,0.0038,0.0442,11786
+"open chat, Claude 5.x",reply,0.0522,-0.003,0.1075,2190
+"open chat, Claude 5.x",PLACEBO: before A,0.0067,-0.0448,0.0582,2156
+"open chat, other vendors",reply,-0.0026,-0.0414,0.0362,3219
+"open chat, other vendors",PLACEBO: before A,0.0464,0.0058,0.0869,3177
+"main before July 2026, all",reply,0.0633,0.0297,0.0969,3749
+"main before July 2026, all",PLACEBO: before A,0.0732,0.0377,0.1086,3683
+"main before July 2026, older Anthropic",reply,0.1047,0.0439,0.1656,1254
+"main before July 2026, older Anthropic",PLACEBO: before A,0.0286,-0.0322,0.0894,1233
+"main before July 2026, older OpenAI",reply,0.0555,-0.012,0.1229,830
+"main before July 2026, older OpenAI",PLACEBO: before A,0.1099,0.0465,0.1734,811
+"main before July 2026, older Google",reply,0.0228,-0.0624,0.108,779
+"main before July 2026, older Google",PLACEBO: before A,0.0794,-0.0066,0.1654,760

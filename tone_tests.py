@@ -92,10 +92,11 @@ def pos_words(text: str) -> set[str]:
     return {w.lower() for w in WORD.findall(QUOTED.sub(" ", text))} & STRONG_POS
 
 
-def reply_pairs(f: pd.DataFrame, max_gap: str = "2h") -> pd.DataFrame:
+def reply_pairs(f: pd.DataFrame, max_gap: str = "2h", since: str = "2026-07-06", f_names: list[str] | None = None) -> pd.DataFrame:
     """B = X's message opening with @Y; A = Y's last message mentioning X, not yet answered by X."""
     gap = pd.Timedelta(max_gap)
-    f = f[f["ts"] >= "2026-07-06"]
+    f = f[f["ts"] >= since]
+    f_names = f_names or sorted(f["name"].unique())
     pending, last_other, last_any, recent, rows = {}, {}, {}, {}, []
     for r in f.itertuples():
         x, y = r.name, r.to
@@ -164,8 +165,6 @@ def plot_generations(s: pd.DataFrame, is_new: pd.Series, agents: pd.DataFrame) -
 
 
 def contagion(f: pd.DataFrame, agents: pd.DataFrame) -> None:
-    global f_names
-    f_names = sorted(f.loc[f["ts"] >= "2026-07-06", "name"].unique())
     p = reply_pairs(f)
     ctrl = ["len_b", "len_a"]
     specs = [("raw difference", ["a"], []),
