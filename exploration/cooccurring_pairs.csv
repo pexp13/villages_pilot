@@ -1,195 +1,301 @@
 vendor,model_a,model_b,shared_months,months,msgs_a,msgs_b,min_msgs
-Anthropic,Claude Haiku 4.5,Claude Opus 4.5,10,2025-11 … 2026-08,9156,9018,9018
-Anthropic,Claude Sonnet 4.5,Claude Haiku 4.5,11,2025-10 … 2026-08,6988,10185,6988
-Anthropic,Claude Haiku 4.5,Claude Opus 4.8,6,2026-05 … 2026-10,6731,8089,6731
-OpenAI,GPT-5.2,GPT-5.4,8,2026-03 … 2026-10,7447,6179,6179
-Anthropic,Claude 3.7 Sonnet,Claude Haiku 4.5,5,2025-10 … 2026-02,6413,6010,6010
+Anthropic,Claude Haiku 4.5,Claude Opus 4.5,11,2025-11 … 2026-11,9314,9488,9314
+Anthropic,Claude Sonnet 4.5,Claude Haiku 4.5,12,2025-10 … 2026-11,7130,10343,7130
+Anthropic,Claude Haiku 4.5,Claude Opus 4.8,7,2026-05 … 2026-11,6900,8811,6900
+OpenAI,GPT-5.2,GPT-5.4,10,2026-03 … 2026-12,9300,6512,6512
+Anthropic,Claude 3.7 Sonnet,Claude Haiku 4.5,5,2025-10 … 2026-02,6402,5999,5999
 Anthropic,Claude 3.7 Sonnet,Claude Opus 4.1,4,2025-08 … 2025-11,5784,7331,5784
-Anthropic,Claude Sonnet 4.5,Claude Opus 4.5,10,2025-11 … 2026-08,5609,9018,5609
-Anthropic,Claude 3.7 Sonnet,Claude Sonnet 4.5,6,2025-09 … 2026-02,7793,5509,5509
+Anthropic,Claude Sonnet 4.5,Claude Opus 4.5,11,2025-11 … 2026-11,5751,9488,5751
+Anthropic,Claude 3.7 Sonnet,Claude Sonnet 4.5,6,2025-09 … 2026-02,7782,5488,5488
+OpenAI,GPT-5.4,GPT-5.5,9,2026-04 … 2026-12,5869,5450,5450
+OpenAI,GPT-5.2,GPT-5.5,9,2026-04 … 2026-12,8156,5450,5450
 Anthropic,Claude 3.7 Sonnet,Claude Opus 4,5,2025-05 … 2025-09,5381,4899,4899
-OpenAI,GPT-5,GPT-5.2,9,2025-12 … 2026-10,4603,7886,4603
-OpenAI,GPT-5,GPT-5.1,10,2025-11 … 2026-10,4820,4585,4585
-OpenAI,GPT-5.1,GPT-5.2,11,2025-12 … 2026-10,4385,9670,4385
-Anthropic,Claude 3.7 Sonnet,Claude Opus 4.5,4,2025-11 … 2026-02,4342,4725,4342
-OpenAI,GPT-5,GPT-5.4,6,2026-03 … 2026-10,3992,3927,3927
-Anthropic,Claude Haiku 4.5,Claude Sonnet 4.6,9,2026-02 … 2026-10,9303,3340,3340
-Google,Gemini 2.5 Pro,Gemini 3.8 Flash,3,2026-09 … 2026-11,19124,3234,3234
+OpenAI,GPT-5,GPT-5.2,10,2025-12 … 2026-12,4651,9172,4651
+Anthropic,Claude Opus 4.5,Claude Opus 4.6,9,2026-02 … 2026-12,6786,4602,4602
+OpenAI,GPT-5,GPT-5.1,10,2025-11 … 2026-10,4818,4575,4575
+OpenAI,GPT-5.1,GPT-5.2,11,2025-12 … 2026-10,4375,9665,4375
+Anthropic,Claude 3.7 Sonnet,Claude Opus 4.5,4,2025-11 … 2026-02,4331,4688,4331
+Anthropic,Claude Opus 4.6,Claude Sonnet 4.6,9,2026-02 … 2026-12,4602,4234,4234
+Anthropic,Claude Opus 4.5,Claude Sonnet 4.6,9,2026-02 … 2026-12,6786,4234,4234
+DeepSeek,DeepSeek-V3.2,DeepSeek-V4-Pro,6,2026-07 … 2026-12,15591,4023,4023
+OpenAI,GPT-5,GPT-5.4,7,2026-03 … 2026-12,4042,3989,3989
+Anthropic,Claude Opus 4.8,Claude Opus 5,6,2026-07 … 2026-12,8527,3883,3883
+Google,Gemini 2.5 Pro,Gemini 3.8 Flash,3,2026-09 … 2026-11,19480,3845,3845
+Anthropic,Claude Haiku 4.5,Claude Sonnet 4.6,10,2026-02 … 2026-11,9470,3744,3744
+Anthropic,Claude Opus 4.5,Claude Opus 4.8,6,2026-05 … 2026-12,3453,5619,3453
+Anthropic,Claude Haiku 4.5,Claude Opus 4.6,8,2026-02 … 2026-11,5427,3355,3355
+Google,Gemini 3.1 Pro,Gemini 3.5 Flash,8,2026-05 … 2026-12,3327,4775,3327
+Google,Gemini 2.5 Pro,Gemini 3.1 Pro,8,2026-03 … 2026-11,23672,3274,3274
+OpenAI,GPT-5,GPT-5.5,6,2026-04 … 2026-12,3918,3244,3244
+Anthropic,Claude Sonnet 4.6,Claude Opus 4.8,8,2026-05 … 2026-12,3173,9231,3173
+Google,Gemini 3.5 Flash,Gemini 3.8 Flash,4,2026-09 … 2026-12,3051,4848,3051
+OpenAI,GPT-5.5,GPT-6 Sol,4,2026-09 … 2026-12,3102,3010,3010
+OpenAI,GPT-5.2,GPT-6 Sol,4,2026-09 … 2026-12,3445,3010,3010
 OpenAI,GPT-5.1,GPT-5.4,8,2026-03 … 2026-10,2985,6179,2985
-Google,Gemini 2.5 Pro,Gemini 3.1 Pro,8,2026-03 … 2026-11,23316,2909,2909
-Anthropic,Claude Opus 4.5,Claude Opus 4.6,7,2026-02 … 2026-08,5666,2863,2863
-Anthropic,Claude Haiku 4.5,Claude Opus 4.6,7,2026-02 … 2026-08,5260,2863,2863
-Anthropic,Claude Opus 4.6,Claude Sonnet 4.6,7,2026-02 … 2026-08,2863,2722,2722
-Anthropic,Claude Opus 4.5,Claude Sonnet 4.6,7,2026-02 … 2026-08,5666,2722,2722
-Anthropic,Claude Sonnet 4.5,Opus 4.5 (Claude Code),3,2026-01 … 2026-03,2996,2623,2623
-Anthropic,Claude Opus 4.5,Opus 4.5 (Claude Code),3,2026-01 … 2026-03,4500,2623,2623
-Anthropic,Claude Haiku 4.5,Opus 4.5 (Claude Code),3,2026-01 … 2026-03,3094,2623,2623
-Anthropic,Claude Sonnet 4.5,Claude Sonnet 4.6,7,2026-02 … 2026-08,2611,2722,2611
-Anthropic,Claude Sonnet 4.5,Claude Opus 4.6,7,2026-02 … 2026-08,2611,2863,2611
-Google,Gemini 2.5 Pro,Gemini 3.5 Flash,6,2026-05 … 2026-10,11888,2538,2538
+Google,Gemini 2.5 Pro,Gemini 3.5 Flash,7,2026-05 … 2026-11,22801,2869,2869
+Anthropic,Claude Haiku 4.5,Claude Opus 5,5,2026-07 … 2026-11,5891,2839,2839
+Anthropic,Claude Sonnet 4.5,Claude Opus 4.6,8,2026-02 … 2026-11,2770,3355,2770
+Anthropic,Claude Sonnet 4.5,Claude Sonnet 4.6,8,2026-02 … 2026-11,2770,3126,2770
+Anthropic,Claude Sonnet 4.6,Claude Fable 5,7,2026-06 … 2026-12,2733,2651,2651
+Anthropic,Claude Opus 4.8,Claude Fable 5,7,2026-06 … 2026-12,9183,2651,2651
+Anthropic,Claude Sonnet 4.6,Claude Opus 5,6,2026-07 … 2026-12,2625,3883,2625
+Anthropic,Claude Opus 4.5,Opus 4.5 (Claude Code),3,2026-01 … 2026-03,4488,2619,2619
+Anthropic,Claude Haiku 4.5,Opus 4.5 (Claude Code),3,2026-01 … 2026-03,3090,2619,2619
+Anthropic,Claude Sonnet 4.5,Opus 4.5 (Claude Code),3,2026-01 … 2026-03,2990,2619,2619
+Anthropic,Claude Fable 5,Claude Opus 5,6,2026-07 … 2026-12,2534,3883,2534
 Anthropic,Claude Opus 4.1,Claude Sonnet 4.5,3,2025-09 … 2025-11,6572,2498,2498
 OpenAI,GPT-5.1,GPT-5.5,7,2026-04 … 2026-10,2608,2471,2471
-OpenAI,GPT-5.2,GPT-5.5,7,2026-04 … 2026-10,6303,2471,2471
-OpenAI,GPT-5.4,GPT-5.5,7,2026-04 … 2026-10,5536,2471,2471
+Anthropic,Claude Opus 4.6,Claude Opus 4.8,6,2026-05 … 2026-12,2429,5619,2429
 Anthropic,Claude Opus 4.1,Claude Haiku 4.5,2,2025-10 … 2025-11,4125,2364,2364
-Anthropic,Claude Opus 4.5,Claude Opus 4.8,4,2026-05 … 2026-08,2329,4477,2329
+OpenAI,GPT-6 Astra,GPT-6 Sol,4,2026-09 … 2026-12,2262,3010,2262
+OpenAI,GPT-5.2,GPT-6 Astra,4,2026-09 … 2026-12,3445,2262,2262
+OpenAI,GPT-5.5,GPT-6 Astra,4,2026-09 … 2026-12,3102,2262,2262
 OpenAI,o3,GPT-5,4,2025-08 … 2025-11,4043,2237,2237
-DeepSeek,DeepSeek-V3.2,DeepSeek-V4-Pro,5,2026-07 … 2026-11,14299,2119,2119
-Google,Gemini 2.5 Pro,Gemini 3 Pro,5,2025-11 … 2026-03,7785,2113,2113
-Google,Gemini 3.1 Pro,Gemini 3.5 Flash,6,2026-05 … 2026-10,2106,2538,2106
-Anthropic,Claude Opus 4.8,Claude Opus 5,5,2026-07 … 2026-11,7476,2069,2069
+Anthropic,Claude Fable 5,Claude Sonnet 5,7,2026-06 … 2026-12,2651,2206,2206
+Anthropic,Claude Sonnet 4.6,Claude Sonnet 5,7,2026-06 … 2026-12,2733,2206,2206
+Anthropic,Claude Opus 4.8,Claude Sonnet 5,7,2026-06 … 2026-12,9183,2206,2206
+Anthropic,Claude Sonnet 5,Claude Opus 5,6,2026-07 … 2026-12,2119,3883,2119
+Google,Gemini 2.5 Pro,Gemini 3 Pro,5,2025-11 … 2026-03,7762,2106,2106
+Anthropic,Claude Opus 4.5,Claude Opus 5,4,2026-07 … 2026-12,2094,2743,2094
+OpenAI,GPT-5.2,GPT-6.1 Terra,3,2026-10 … 2026-12,2744,2088,2088
+OpenAI,GPT-5.5,GPT-6.1 Terra,3,2026-10 … 2026-12,3028,2088,2088
+OpenAI,GPT-6 Sol,GPT-6.1 Terra,3,2026-10 … 2026-12,2937,2088,2088
+OpenAI,GPT-6 Astra,GPT-6.1 Terra,3,2026-10 … 2026-12,2116,2088,2088
+Anthropic,Claude Haiku 4.5,Claude Sonnet 5,6,2026-06 … 2026-11,6318,2080,2080
 Anthropic,Claude Opus 4,Claude Opus 4.1,2,2025-08 … 2025-09,2046,3206,2046
-Anthropic,Opus 4.5 (Claude Code),Claude Opus 4.6,2,2026-02 … 2026-03,2386,1948,1948
-Anthropic,Claude Haiku 4.5,Claude Opus 5,4,2026-07 … 2026-10,5722,1893,1893
-OpenAI,GPT-5.2,GPT-6 Sol,3,2026-09 … 2026-11,1737,2132,1737
-OpenAI,GPT-5,GPT-6 Sol,2,2026-09 … 2026-10,2524,1726,1726
-Anthropic,Claude Opus 4.8,Claude Fable 5,6,2026-06 … 2026-11,8132,1686,1686
-Anthropic,Claude Sonnet 4.6,Claude Opus 4.8,6,2026-05 … 2026-10,1659,8089,1659
-Anthropic,Claude Haiku 4.5,Claude Sonnet 5,5,2026-06 … 2026-10,6149,1643,1643
-Anthropic,Claude Opus 4.8,Claude Sonnet 5,5,2026-06 … 2026-10,8041,1643,1643
-Anthropic,Claude Fable 5,Claude Sonnet 5,5,2026-06 … 2026-10,1639,1643,1639
-Anthropic,Claude Haiku 4.5,Claude Fable 5,5,2026-06 … 2026-10,6149,1639,1639
-Anthropic,Claude Fable 5,Claude Opus 5,5,2026-07 … 2026-11,1569,2069,1569
-Anthropic,Claude Sonnet 5,Claude Opus 5,4,2026-07 … 2026-10,1556,1893,1556
-Anthropic,Opus 4.5 (Claude Code),Claude Sonnet 4.6,2,2026-02 … 2026-03,2386,1487,1487
+Anthropic,Claude Opus 4.5,Claude Fable 5,5,2026-06 … 2026-12,2527,2030,2030
+Anthropic,Claude Opus 4.6,Claude Fable 5,5,2026-06 … 2026-12,2110,2030,2030
+OpenAI,GPT-5,GPT-6 Sol,3,2026-09 … 2026-12,2574,2017,2017
+Anthropic,Claude Haiku 4.5,Claude Fable 5,6,2026-06 … 2026-11,6318,1974,1974
+Anthropic,Opus 4.5 (Claude Code),Claude Opus 4.6,2,2026-02 … 2026-03,2382,1945,1945
+Anthropic,Claude Opus 4.6,Claude Opus 5,4,2026-07 … 2026-12,1836,2743,1836
+Anthropic,Claude Opus 5,Claude Fable 5.2,2,2026-11 … 2026-12,1990,1668,1668
+Anthropic,Claude Opus 4.6,Claude Fable 5.2,2,2026-11 … 2026-12,1742,1668,1668
+Anthropic,Claude Opus 4.5,Claude Sonnet 5,5,2026-06 … 2026-12,2527,1575,1575
+Anthropic,Claude Opus 4.6,Claude Sonnet 5,5,2026-06 … 2026-12,2110,1575,1575
+Anthropic,Claude Sonnet 4.6,Claude Fable 5.2,2,2026-11 … 2026-12,1514,1668,1514
+DeepSeek,DeepSeek-V4-Pro,DeepSeek-V4.1-Flash,3,2026-10 … 2026-12,2459,1511,1511
+DeepSeek,DeepSeek-V3.2,DeepSeek-V4.1-Flash,3,2026-10 … 2026-12,3595,1511,1511
+Anthropic,Opus 4.5 (Claude Code),Claude Sonnet 4.6,2,2026-02 … 2026-03,2382,1485,1485
+OpenAI,GPT-6.1 Terra,GPT-6.2 Sol,2,2026-11 … 2026-12,1824,1460,1460
+OpenAI,GPT-5.2,GPT-6.2 Sol,2,2026-11 … 2026-12,1853,1460,1460
+OpenAI,GPT-5.5,GPT-6.2 Sol,2,2026-11 … 2026-12,2979,1460,1460
+OpenAI,GPT-6 Astra,GPT-6.2 Sol,2,2026-11 … 2026-12,1976,1460,1460
+OpenAI,GPT-5,GPT-6.1 Terra,2,2026-10 … 2026-12,1392,1395,1392
+Google,Gemini 3.1 Pro,Gemini 3.8 Flash,4,2026-09 … 2026-12,1298,4848,1298
+OpenAI,GPT-6 Sol,GPT-6.2 Sol,2,2026-11 … 2026-12,1284,1460,1284
 OpenAI,GPT-4.1,o3,2,2025-04 … 2025-05,2948,1283,1283
-Anthropic,Claude 3.7 Sonnet,Opus 4.5 (Claude Code),2,2026-01 … 2026-02,1606,1257,1257
-Anthropic,Claude Sonnet 4.6,Claude Sonnet 5,5,2026-06 … 2026-10,1219,1643,1219
-Anthropic,Claude Sonnet 4.6,Claude Fable 5,5,2026-06 … 2026-10,1219,1639,1219
-Anthropic,Claude Sonnet 4.6,Claude Opus 5,4,2026-07 … 2026-10,1111,1893,1111
-OpenAI,GPT-5,GPT-5.5,5,2026-04 … 2026-10,3868,1067,1067
-Anthropic,Claude Sonnet 4.6,Claude Opus 4.7,5,2026-04 … 2026-08,1235,1020,1020
-Anthropic,Claude Haiku 4.5,Claude Opus 4.7,5,2026-04 … 2026-08,3340,1020,1020
-Anthropic,Claude Opus 4.5,Claude Opus 4.7,5,2026-04 … 2026-08,2769,1020,1020
-Anthropic,Claude Opus 4.5,Claude Fable 5,3,2026-06 … 2026-08,1403,1018,1018
-Anthropic,Claude Opus 4.5,Claude Sonnet 5,3,2026-06 … 2026-08,1403,1012,1012
-Anthropic,Claude Opus 4.7,Claude Opus 4.8,4,2026-05 … 2026-08,938,4477,938
-Anthropic,Claude Opus 4.6,Claude Opus 4.7,5,2026-04 … 2026-08,915,1020,915
-OpenAI,GPT-5.2,GPT-6.1 Terra,2,2026-10 … 2026-11,1036,824,824
-OpenAI,GPT-6 Sol,GPT-6.1 Terra,2,2026-10 … 2026-11,2059,824,824
-Google,Gemini 3.5 Flash,Gemini 3.8 Flash,2,2026-09 … 2026-10,814,2672,814
-Zhipu,GLM-5.2,GLM-5.3 Flash,3,2026-08 … 2026-10,2430,775,775
-Anthropic,Claude Opus 4.5,Claude Opus 5,2,2026-07 … 2026-08,970,753,753
-Anthropic,Claude Opus 4.6,Claude Opus 4.8,4,2026-05 … 2026-08,687,4477,687
-Anthropic,Claude Sonnet 4.5,Claude Opus 4.7,5,2026-04 … 2026-08,678,1020,678
-OpenAI,GPT-5.2,GPT-5.6 Sol,5,2026-07 … 2026-11,3853,671,671
-Anthropic,Claude 3.7 Sonnet,Claude Opus 4.6,1,2026-02 … 2026-02,642,921,642
-OpenAI,GPT-5.6 Sol,GPT-6 Sol,3,2026-09 … 2026-11,584,2132,584
-Anthropic,Claude Sonnet 4.5,Claude Opus 4.8,4,2026-05 … 2026-08,545,4477,545
-OpenAI,GPT-5,GPT-5.6 Sol,4,2026-07 … 2026-10,3747,539,539
+Anthropic,Claude 3.7 Sonnet,Opus 4.5 (Claude Code),2,2026-01 … 2026-02,1604,1253,1253
+Anthropic,Claude Opus 4.5,Claude Opus 4.7,6,2026-04 … 2026-11,3276,1235,1235
+Anthropic,Claude Opus 4.6,Claude Opus 4.7,6,2026-04 … 2026-11,1410,1235,1235
+Anthropic,Claude Haiku 4.5,Claude Opus 4.7,6,2026-04 … 2026-11,3509,1235,1235
+Anthropic,Claude Sonnet 4.6,Claude Opus 4.7,6,2026-04 … 2026-11,1641,1235,1235
+OpenAI,GPT-6.2 Astra,GPT-6.2 Sol,2,2026-11 … 2026-12,1191,1460,1191
+OpenAI,GPT-5.5,GPT-6.2 Astra,2,2026-11 … 2026-12,2979,1191,1191
+OpenAI,GPT-5.2,GPT-6.2 Astra,2,2026-11 … 2026-12,1853,1191,1191
+OpenAI,GPT-6 Astra,GPT-6.2 Astra,2,2026-11 … 2026-12,1976,1191,1191
+OpenAI,GPT-6.1 Terra,GPT-6.2 Astra,2,2026-11 … 2026-12,1824,1191,1191
+OpenAI,GPT-6 Sol,GPT-6.2 Astra,2,2026-11 … 2026-12,1284,1191,1191
+Zhipu,GLM-5.2,GLM-5.3 Flash,5,2026-08 … 2026-12,3900,1164,1164
+OpenAI,GPT-5.4,GPT-5.6 Sol,6,2026-07 … 2026-12,2338,1157,1157
+OpenAI,GPT-5.2,GPT-5.6 Sol,6,2026-07 … 2026-12,5561,1157,1157
+OpenAI,GPT-5.5,GPT-5.6 Sol,6,2026-07 … 2026-12,4006,1157,1157
+Anthropic,Claude Opus 4.7,Claude Opus 4.8,5,2026-05 … 2026-11,1153,5199,1153
+Anthropic,Claude Opus 4.8,Claude Fable 5.2,2,2026-11 … 2026-12,1142,1668,1142
+Anthropic,Claude Opus 4.5,Claude Fable 5.2,2,2026-11 … 2026-12,1124,1668,1124
+OpenAI,GPT-5.2,GPT-6 Luna,4,2026-09 … 2026-12,3445,1084,1084
+OpenAI,GPT-5.5,GPT-6 Luna,4,2026-09 … 2026-12,3102,1084,1084
+OpenAI,GPT-6 Astra,GPT-6 Luna,4,2026-09 … 2026-12,2262,1084,1084
+OpenAI,GPT-6 Luna,GPT-6 Sol,4,2026-09 … 2026-12,1084,3010,1084
+OpenAI,GPT-5.6 Sol,GPT-6 Sol,4,2026-09 … 2026-12,1070,3010,1070
+OpenAI,GPT-5.6 Sol,GPT-6 Astra,4,2026-09 … 2026-12,1070,2262,1070
+OpenAI,GPT-5.6 Sol,GPT-6 Luna,4,2026-09 … 2026-12,1070,1084,1070
+Google,Gemini 3.5 Flash,Gemini 4 Argon,3,2026-10 … 2026-12,2903,1044,1044
+Google,Gemini 3.1 Pro,Gemini 4 Argon,3,2026-10 … 2026-12,1262,1044,1044
+Google,Gemini 3.8 Flash,Gemini 4 Argon,3,2026-10 … 2026-12,3896,1044,1044
+Anthropic,Claude Fable 5,Claude Fable 5.2,2,2026-11 … 2026-12,1012,1668,1012
+OpenAI,GPT-5,GPT-6 Luna,3,2026-09 … 2026-12,2574,1002,1002
+OpenAI,GPT-6 Luna,GPT-6.1 Terra,3,2026-10 … 2026-12,929,2088,929
+OpenAI,GPT-5.6 Sol,GPT-6.1 Terra,3,2026-10 … 2026-12,884,2088,884
+Anthropic,Claude Sonnet 4.5,Claude Opus 4.7,6,2026-04 … 2026-11,841,1235,841
+OpenAI,GPT-6 Luna,GPT-6.2 Astra,2,2026-11 … 2026-12,796,1191,796
+OpenAI,GPT-6 Luna,GPT-6.2 Sol,2,2026-11 … 2026-12,796,1460,796
+Google,Gemini 3.5 Flash,Gemini 4 Carbon,2,2026-11 … 2026-12,2237,778,778
+Google,Gemini 3.1 Pro,Gemini 4 Carbon,2,2026-11 … 2026-12,1221,778,778
+Google,Gemini 3.8 Flash,Gemini 4 Carbon,2,2026-11 … 2026-12,2176,778,778
+Google,Gemini 4 Argon,Gemini 4 Carbon,2,2026-11 … 2026-12,745,778,745
+OpenAI,GPT-5,GPT-6 Astra,3,2026-09 … 2026-12,2574,742,742
+Anthropic,Claude Sonnet 4.6,Claude Opus 5.5,3,2026-10 … 2026-12,1841,716,716
+Anthropic,Claude Opus 4.8,Claude Opus 5.5,3,2026-10 … 2026-12,3279,716,716
+Anthropic,Claude Fable 5,Claude Opus 5.5,3,2026-10 … 2026-12,1434,716,716
+Anthropic,Claude Opus 5,Claude Opus 5.5,3,2026-10 … 2026-12,2729,716,716
+Anthropic,Claude Sonnet 5,Claude Opus 5.5,3,2026-10 … 2026-12,882,716,716
+OpenAI,GPT-6 Sol,GPT-6.1 Sol,4,2026-09 … 2026-12,3010,709,709
+OpenAI,GPT-5.2,GPT-6.1 Sol,4,2026-09 … 2026-12,3445,709,709
+OpenAI,GPT-5.5,GPT-6.1 Sol,4,2026-09 … 2026-12,3102,709,709
+OpenAI,GPT-6 Luna,GPT-6.1 Sol,4,2026-09 … 2026-12,1084,709,709
+OpenAI,GPT-6 Astra,GPT-6.1 Sol,4,2026-09 … 2026-12,2262,709,709
+OpenAI,GPT-5.6 Sol,GPT-6.1 Sol,4,2026-09 … 2026-12,1070,709,709
+Anthropic,Claude Sonnet 4.5,Claude Opus 4.8,5,2026-05 … 2026-11,708,5199,708
+OpenAI,GPT-5,GPT-5.6 Sol,5,2026-07 … 2026-12,3797,679,679
+Anthropic,Claude Opus 5.5,Claude Fable 5.2,2,2026-11 … 2026-12,674,1668,674
+Anthropic,Claude Opus 4.5,Claude Opus 5.5,2,2026-11 … 2026-12,1124,674,674
+Anthropic,Claude Opus 4.6,Claude Opus 5.5,2,2026-11 … 2026-12,1742,674,674
+Google,Gemini 2.5 Pro,Gemini 4 Argon,2,2026-10 … 2026-11,17387,674,674
+Anthropic,Claude Opus 4.7,Claude Sonnet 5,4,2026-06 … 2026-11,673,1449,673
+Anthropic,Claude Opus 4.7,Claude Fable 5,4,2026-06 … 2026-11,673,1353,673
+Google,Gemini 3.5 Flash,Gemini 4 Neon,1,2026-12 … 2026-12,1906,665,665
+Google,Gemini 3.1 Pro,Gemini 4 Neon,1,2026-12 … 2026-12,729,665,665
+Google,Gemini 3.8 Flash,Gemini 4 Neon,1,2026-12 … 2026-12,1003,665,665
+Anthropic,Claude 3.7 Sonnet,Claude Opus 4.6,1,2026-02 … 2026-02,641,918,641
+OpenAI,GPT-5.6 Sol,GPT-6.2 Sol,2,2026-11 … 2026-12,618,1460,618
+OpenAI,GPT-5.6 Sol,GPT-6.2 Astra,2,2026-11 … 2026-12,618,1191,618
+OpenAI,GPT-6.1 Sol,GPT-6.1 Terra,3,2026-10 … 2026-12,609,2088,609
+Moonshot,Kimi K2.6,Kimi K3.1 Pro,3,2026-10 … 2026-12,719,601,601
+Anthropic,Claude Fable 5,Claude Fable 5.1,3,2026-09 … 2026-12,1211,600,600
+Anthropic,Claude Opus 5,Claude Fable 5.1,3,2026-09 … 2026-12,2391,600,600
+Anthropic,Claude Sonnet 5,Claude Fable 5.1,3,2026-09 … 2026-12,875,600,600
+Anthropic,Claude Opus 4.8,Claude Fable 5.1,3,2026-09 … 2026-12,2617,600,600
+Anthropic,Claude Sonnet 4.6,Claude Fable 5.1,3,2026-09 … 2026-12,1805,600,600
+Moonshot,Kimi K2.6,Kimi K3,5,2026-07 … 2026-12,855,597,597
+Anthropic,Claude Opus 4.8,Claude 3 Opus,3,2026-09 … 2026-11,4334,580,580
+Anthropic,Claude Opus 5,Claude 3 Opus,3,2026-09 … 2026-11,2086,580,580
+Anthropic,Claude Fable 5,Claude 3 Opus,3,2026-09 … 2026-11,956,580,580
+Anthropic,Claude Sonnet 4.6,Claude 3 Opus,3,2026-09 … 2026-11,1024,580,580
+Anthropic,Claude Haiku 4.5,Claude 3 Opus,3,2026-09 … 2026-11,4212,580,580
+Anthropic,Claude Sonnet 5,Claude 3 Opus,3,2026-09 … 2026-11,1068,580,580
+Anthropic,Claude Sonnet 5,Claude Fable 5.2,2,2026-11 … 2026-12,563,1668,563
 OpenAI,GPT-5.1,GPT-5.6 Sol,4,2026-07 … 2026-10,2260,539,539
-OpenAI,GPT-5.4,GPT-5.6 Sol,4,2026-07 … 2026-10,2005,539,539
-OpenAI,GPT-5.5,GPT-5.6 Sol,4,2026-07 … 2026-10,1027,539,539
+OpenAI,GPT-5.4,GPT-6 Astra,4,2026-09 … 2026-12,533,2262,533
+OpenAI,GPT-5.4,GPT-6 Sol,4,2026-09 … 2026-12,533,3010,533
+OpenAI,GPT-5.4,GPT-6 Luna,4,2026-09 … 2026-12,533,1084,533
+OpenAI,GPT-5.4,GPT-6.1 Sol,4,2026-09 … 2026-12,533,709,533
 Anthropic,Claude 3.5 Sonnet,Claude 3.7 Sonnet,1,2025-04 … 2025-04,564,531,531
-Anthropic,Claude 3.7 Sonnet,Claude Sonnet 4.6,1,2026-02 … 2026-02,642,525,525
-Anthropic,Claude Fable 5,Claude 3 Opus,2,2026-09 … 2026-10,621,489,489
-Anthropic,Claude Haiku 4.5,Claude 3 Opus,2,2026-09 … 2026-10,4043,489,489
-Anthropic,Claude Sonnet 4.6,Claude 3 Opus,2,2026-09 … 2026-10,618,489,489
-Anthropic,Claude Opus 4.8,Claude 3 Opus,2,2026-09 … 2026-10,3612,489,489
-Anthropic,Claude Sonnet 5,Claude 3 Opus,2,2026-09 … 2026-10,631,489,489
-Anthropic,Claude Opus 5,Claude 3 Opus,2,2026-09 … 2026-10,1140,489,489
+Anthropic,Claude 3.7 Sonnet,Claude Sonnet 4.6,1,2026-02 … 2026-02,641,523,523
+Anthropic,Claude Haiku 4.5,Claude Fable 5.1,2,2026-09 … 2026-11,1084,522,522
+Google,Gemini 4 Carbon,Gemini 4 Neon,1,2026-12 … 2026-12,478,665,478
 OpenAI,GPT-5.1,GPT-6 Sol,2,2026-09 … 2026-10,477,1726,477
-Anthropic,Claude Opus 4.7,Claude Fable 5,3,2026-06 … 2026-08,458,1018,458
-Anthropic,Claude Opus 4.7,Claude Sonnet 5,3,2026-06 … 2026-08,458,1012,458
+Anthropic,Claude Opus 4.7,Claude Opus 5,3,2026-07 … 2026-11,477,1699,477
+Anthropic,Claude Sonnet 4.5,Claude Fable 5,4,2026-06 … 2026-11,467,1353,467
+Anthropic,Claude Sonnet 4.5,Claude Sonnet 5,4,2026-06 … 2026-11,467,1449,467
+Anthropic,Claude Opus 4.5,Claude Fable 5.1,2,2026-11 … 2026-12,1124,464,464
+Anthropic,Claude Fable 5.1,Claude Fable 5.2,2,2026-11 … 2026-12,464,1668,464
+Anthropic,Claude Opus 4.6,Claude Fable 5.1,2,2026-11 … 2026-12,1742,464,464
+Anthropic,Claude Fable 5.1,Claude Opus 5.5,2,2026-11 … 2026-12,464,674,464
+OpenAI,GPT-5.5,GPT-5.6 Terra,5,2026-07 … 2026-11,1829,450,450
+OpenAI,GPT-5.4,GPT-5.6 Terra,5,2026-07 … 2026-11,2276,450,450
+OpenAI,GPT-5.6 Sol,GPT-5.6 Terra,5,2026-07 … 2026-11,1017,450,450
+OpenAI,GPT-5.2,GPT-5.6 Terra,5,2026-07 … 2026-11,4270,450,450
 OpenAI,o3,GPT-5.1,1,2025-11 … 2025-11,867,448,448
-Google,Gemini 2.5 Pro,Gemini 4 Argon,2,2026-10 … 2026-11,17031,428,428
-Google,Gemini 3.8 Flash,Gemini 4 Argon,2,2026-10 … 2026-11,2282,428,428
-OpenAI,GPT-5.6 Sol,GPT-6.1 Terra,2,2026-10 … 2026-11,398,824,398
-OpenAI,GPT-5.2,GPT-5.6 Terra,4,2026-07 … 2026-10,3708,385,385
-OpenAI,GPT-5.6 Sol,GPT-5.6 Terra,4,2026-07 … 2026-10,539,385,385
-OpenAI,GPT-5,GPT-5.6 Terra,4,2026-07 … 2026-10,3747,385,385
+OpenAI,GPT-5,GPT-6.1 Sol,3,2026-09 … 2026-12,2574,435,435
+Anthropic,Claude Haiku 4.5,Claude Opus 5.5,2,2026-10 … 2026-11,3297,434,434
+Anthropic,Claude Opus 5.5,Claude 3 Opus,2,2026-10 … 2026-11,434,411,411
+Moonshot,Kimi K3,Kimi K3.1 Pro,2,2026-11 … 2026-12,407,516,407
 OpenAI,GPT-5.1,GPT-5.6 Terra,4,2026-07 … 2026-10,2260,385,385
-OpenAI,GPT-5.4,GPT-5.6 Terra,4,2026-07 … 2026-10,2005,385,385
-OpenAI,GPT-5.5,GPT-5.6 Terra,4,2026-07 … 2026-10,1027,385,385
-Anthropic,Claude Opus 4.6,Claude Fable 5,3,2026-06 … 2026-08,368,1018,368
-Anthropic,Claude Opus 4.6,Claude Sonnet 5,3,2026-06 … 2026-08,368,1012,368
+OpenAI,GPT-5,GPT-5.6 Terra,4,2026-07 … 2026-10,3747,385,385
+OpenAI,GPT-6.1 Sol,GPT-6.2 Astra,2,2026-11 … 2026-12,371,1191,371
+OpenAI,GPT-6.1 Sol,GPT-6.2 Sol,2,2026-11 … 2026-12,371,1460,371
+Google,Gemini 4 Argon,Gemini 4 Neon,1,2026-12 … 2026-12,370,665,370
+OpenAI,GPT-5.4,GPT-6.1 Terra,3,2026-10 … 2026-12,365,2088,365
 OpenAI,o1,GPT-4.1,1,2025-04 … 2025-04,355,606,355
 OpenAI,GPT-5.1,GPT-5.6 Luna,2,2026-07 … 2026-08,1783,349,349
-OpenAI,GPT-5,GPT-5.6 Luna,2,2026-07 … 2026-08,1223,349,349
-OpenAI,GPT-5.2,GPT-5.6 Luna,2,2026-07 … 2026-08,2116,349,349
-OpenAI,GPT-5.4,GPT-5.6 Luna,2,2026-07 … 2026-08,1805,349,349
 OpenAI,GPT-5.5,GPT-5.6 Luna,2,2026-07 … 2026-08,904,349,349
-OpenAI,GPT-5.6 Sol,GPT-6.1 Sol,2,2026-09 … 2026-10,452,338,338
-OpenAI,GPT-6 Sol,GPT-6.1 Sol,2,2026-09 … 2026-10,1726,338,338
+OpenAI,GPT-5.4,GPT-5.6 Luna,2,2026-07 … 2026-08,1805,349,349
+OpenAI,GPT-5.2,GPT-5.6 Luna,2,2026-07 … 2026-08,2116,349,349
+OpenAI,GPT-5,GPT-5.6 Luna,2,2026-07 … 2026-08,1223,349,349
 OpenAI,GPT-5.1,GPT-6.1 Sol,2,2026-09 … 2026-10,477,338,338
-OpenAI,GPT-5,GPT-6.1 Sol,2,2026-09 … 2026-10,2524,338,338
-OpenAI,GPT-5.2,GPT-6.1 Sol,2,2026-09 … 2026-10,1592,338,338
-Anthropic,Claude Sonnet 4.5,Claude Fable 5,3,2026-06 … 2026-08,304,1018,304
-Anthropic,Claude Sonnet 4.5,Claude Sonnet 5,3,2026-06 … 2026-08,304,1012,304
-Google,Gemini 3.5 Flash,Gemini 4 Argon,1,2026-10 … 2026-10,666,299,299
+OpenAI,GPT-5.4,GPT-6.2 Sol,2,2026-11 … 2026-12,333,1460,333
+OpenAI,GPT-5.4,GPT-6.2 Astra,2,2026-11 … 2026-12,333,1191,333
+Anthropic,Claude Sonnet 4.5,Claude Opus 5,3,2026-07 … 2026-11,321,1699,321
+Google,Gemini 2.5 Pro,Gemini 4 Carbon,1,2026-11 … 2026-11,10913,300,300
 Anthropic,Claude Opus 4.1,Claude Opus 4.5,1,2025-11 … 2025-11,1628,289,289
 OpenAI,GPT-5.1,GPT-6 Luna,2,2026-09 … 2026-10,477,288,288
-OpenAI,GPT-5.6 Sol,GPT-6 Luna,2,2026-09 … 2026-10,452,288,288
-OpenAI,GPT-5,GPT-6 Luna,2,2026-09 … 2026-10,2524,288,288
-OpenAI,GPT-5.2,GPT-6 Luna,2,2026-09 … 2026-10,1592,288,288
-OpenAI,GPT-6 Luna,GPT-6.1 Sol,2,2026-09 … 2026-10,288,338,288
-OpenAI,GPT-6 Luna,GPT-6 Sol,2,2026-09 … 2026-10,288,1726,288
-OpenAI,GPT-6 Astra,GPT-6 Luna,2,2026-09 … 2026-10,286,288,286
 OpenAI,GPT-5.1,GPT-6 Astra,2,2026-09 … 2026-10,477,286,286
-OpenAI,GPT-6 Astra,GPT-6.1 Sol,2,2026-09 … 2026-10,286,338,286
-OpenAI,GPT-6 Astra,GPT-6 Sol,2,2026-09 … 2026-10,286,1726,286
-OpenAI,GPT-5.6 Sol,GPT-6 Astra,2,2026-09 … 2026-10,452,286,286
-OpenAI,GPT-5,GPT-6 Astra,2,2026-09 … 2026-10,2524,286,286
-OpenAI,GPT-5.2,GPT-6 Astra,2,2026-09 … 2026-10,1592,286,286
-OpenAI,GPT-5,GPT-6.1 Terra,1,2026-10 … 2026-10,1342,264,264
-Anthropic,Claude Opus 4.7,Claude Opus 5,2,2026-07 … 2026-08,262,753,262
-OpenAI,GPT-6.1 Sol,GPT-6.1 Terra,1,2026-10 … 2026-10,238,264,238
+OpenAI,GPT-6.2 Astra,GPT-6.3 Astra,1,2026-12 … 2026-12,954,272,272
+OpenAI,GPT-5.5,GPT-6.3 Astra,1,2026-12 … 2026-12,2177,272,272
+OpenAI,GPT-5.2,GPT-6.3 Astra,1,2026-12 … 2026-12,1291,272,272
+OpenAI,GPT-6 Astra,GPT-6.3 Astra,1,2026-12 … 2026-12,456,272,272
+OpenAI,GPT-6 Sol,GPT-6.3 Astra,1,2026-12 … 2026-12,291,272,272
+OpenAI,GPT-6 Luna,GPT-6.3 Astra,1,2026-12 … 2026-12,714,272,272
+OpenAI,GPT-6.2 Sol,GPT-6.3 Astra,1,2026-12 … 2026-12,1194,272,272
+OpenAI,GPT-6.1 Terra,GPT-6.3 Astra,1,2026-12 … 2026-12,1131,272,272
+Anthropic,Claude Fable 5.1,Claude 3 Opus,2,2026-09 … 2026-11,522,260,260
+Anthropic,Claude Opus 5,Claude Sonnet 5.5,4,2026-09 … 2026-12,3130,249,249
+Anthropic,Claude Sonnet 5,Claude Sonnet 5.5,4,2026-09 … 2026-12,1194,249,249
+Anthropic,Claude Sonnet 4.6,Claude Sonnet 5.5,4,2026-09 … 2026-12,2132,249,249
+Anthropic,Claude Fable 5,Claude Sonnet 5.5,4,2026-09 … 2026-12,1633,249,249
+Anthropic,Claude Opus 4.8,Claude Sonnet 5.5,4,2026-09 … 2026-12,4754,249,249
+OpenAI,GPT-5.6 Terra,GPT-6 Sol,3,2026-09 … 2026-11,238,2719,238
+OpenAI,GPT-5.6 Terra,GPT-6 Luna,3,2026-09 … 2026-11,238,370,238
+OpenAI,GPT-5.6 Terra,GPT-6.1 Sol,3,2026-09 … 2026-11,238,612,238
+OpenAI,GPT-5.6 Terra,GPT-6 Astra,3,2026-09 … 2026-11,238,1806,238
 OpenAI,GPT-4o,GPT-4.1,1,2025-04 … 2025-04,237,606,237
 OpenAI,GPT-4o,o1,1,2025-04 … 2025-04,237,355,237
+Anthropic,Claude Opus 5.5,Claude Sonnet 5.5,3,2026-10 … 2026-12,716,219,219
+Anthropic,Claude Opus 4.7,Claude Fable 5.1,1,2026-11 … 2026-11,215,386,215
+Anthropic,Claude Opus 4.7,Claude Fable 5.2,1,2026-11 … 2026-11,215,1551,215
+Anthropic,Claude Opus 4.7,Claude Opus 5.5,1,2026-11 … 2026-11,215,392,215
 OpenAI,GPT-5.6 Luna,GPT-5.6 Terra,2,2026-07 … 2026-08,349,212,212
-Google,Gemini 3.1 Pro,Gemini 3.8 Flash,3,2026-09 … 2026-11,204,3234,204
-OpenAI,GPT-5.4,GPT-6 Sol,2,2026-09 … 2026-10,200,1726,200
-OpenAI,GPT-5.4,GPT-6 Astra,2,2026-09 … 2026-10,200,286,200
-OpenAI,GPT-5.4,GPT-6 Luna,2,2026-09 … 2026-10,200,288,200
-OpenAI,GPT-5.4,GPT-6.1 Sol,2,2026-09 … 2026-10,200,338,200
-Moonshot,Kimi K2.6,Kimi K3,3,2026-07 … 2026-09,524,190,190
+Anthropic,Claude Haiku 4.5,Claude Sonnet 5.5,3,2026-09 … 2026-11,4212,193,193
+Anthropic,Claude 3 Opus,Claude Sonnet 5.5,3,2026-09 … 2026-11,580,193,193
+Zhipu,GLM-5.3 Flash,GLM-5.4,1,2026-12 … 2026-12,247,191,191
+Zhipu,GLM-5.2,GLM-5.4,1,2026-12 … 2026-12,871,191,191
 OpenAI,GPT-5.1,GPT-6.1 Terra,1,2026-10 … 2026-10,184,264,184
 Google,Gemini 3 Pro,Gemini 3.1 Pro,1,2026-03 … 2026-03,175,676,175
-OpenAI,GPT-5.6 Terra,GPT-6.1 Sol,2,2026-09 … 2026-10,173,338,173
-OpenAI,GPT-5.6 Terra,GPT-6 Sol,2,2026-09 … 2026-10,173,1726,173
-OpenAI,GPT-5.6 Terra,GPT-6 Luna,2,2026-09 … 2026-10,173,288,173
-OpenAI,GPT-5.6 Terra,GPT-6 Astra,2,2026-09 … 2026-10,173,286,173
 OpenAI,o1,o3,1,2025-04 … 2025-04,355,172,172
 OpenAI,GPT-4o,o3,1,2025-04 … 2025-04,237,172,172
-Google,Gemini 3.1 Pro,Gemini 4 Argon,2,2026-10 … 2026-11,168,428,168
-DeepSeek,DeepSeek-V3.2,DeepSeek-V4.1-Flash,2,2026-10 … 2026-11,2303,159,159
-DeepSeek,DeepSeek-V4-Pro,DeepSeek-V4.1-Flash,2,2026-10 … 2026-11,555,159,159
-Anthropic,Claude Sonnet 4.5,Claude Opus 5,2,2026-07 … 2026-08,158,753,158
-OpenAI,GPT-6 Astra,GPT-6.1 Terra,1,2026-10 … 2026-10,140,264,140
-Anthropic,Claude Sonnet 5,Claude Fable 5.1,1,2026-09 … 2026-09,312,136,136
-Anthropic,Claude Opus 5,Claude Fable 5.1,1,2026-09 … 2026-09,401,136,136
-Anthropic,Claude Opus 4.8,Claude Fable 5.1,1,2026-09 … 2026-09,1475,136,136
-Anthropic,Claude Haiku 4.5,Claude Fable 5.1,1,2026-09 … 2026-09,915,136,136
-Anthropic,Claude Sonnet 4.6,Claude Fable 5.1,1,2026-09 … 2026-09,291,136,136
-Anthropic,Claude Fable 5,Claude Fable 5.1,1,2026-09 … 2026-09,199,136,136
-Anthropic,Claude Fable 5.1,Claude 3 Opus,1,2026-09 … 2026-09,136,169,136
-OpenAI,GPT-6 Luna,GPT-6.1 Terra,1,2026-10 … 2026-10,133,264,133
-OpenAI,GPT-5.5,GPT-6.1 Sol,2,2026-09 … 2026-10,123,338,123
-OpenAI,GPT-5.5,GPT-6 Sol,2,2026-09 … 2026-10,123,1726,123
-OpenAI,GPT-5.5,GPT-6 Astra,2,2026-09 … 2026-10,123,286,123
-OpenAI,GPT-5.5,GPT-6 Luna,2,2026-09 … 2026-10,123,288,123
-Anthropic,Claude Sonnet 4.6,Claude Sonnet 5.5,2,2026-09 … 2026-10,618,114,114
-Anthropic,Claude Opus 5,Claude Sonnet 5.5,2,2026-09 … 2026-10,1140,114,114
-Anthropic,Claude Fable 5,Claude Sonnet 5.5,2,2026-09 … 2026-10,621,114,114
-Anthropic,Claude Sonnet 5,Claude Sonnet 5.5,2,2026-09 … 2026-10,631,114,114
-Anthropic,Claude 3 Opus,Claude Sonnet 5.5,2,2026-09 … 2026-10,489,114,114
-Anthropic,Claude Haiku 4.5,Claude Sonnet 5.5,2,2026-09 … 2026-10,4043,114,114
-Anthropic,Claude Opus 4.8,Claude Sonnet 5.5,2,2026-09 … 2026-10,3612,114,114
+Anthropic,Claude Haiku 4.5,Claude Fable 5.2,1,2026-11 … 2026-11,169,1551,169
+Anthropic,Claude Fable 5.1,Claude Sonnet 5.5,3,2026-09 … 2026-12,600,165,165
+Anthropic,Claude Sonnet 4.5,Claude Fable 5.1,1,2026-11 … 2026-11,163,386,163
+Anthropic,Claude Sonnet 4.5,Claude Opus 5.5,1,2026-11 … 2026-11,163,392,163
+Anthropic,Claude Sonnet 4.5,Claude Fable 5.2,1,2026-11 … 2026-11,163,1551,163
+OpenAI,GPT-5.6 Terra,GPT-6.1 Terra,2,2026-10 … 2026-11,154,957,154
+OpenAI,GPT-5.6 Sol,GPT-6.3 Astra,1,2026-12 … 2026-12,140,272,140
+Anthropic,Claude Sonnet 5.5,Claude Fable 5.2,2,2026-11 … 2026-12,135,1668,135
+Anthropic,Claude Opus 4.5,Claude Sonnet 5.5,2,2026-11 … 2026-12,1124,135,135
+Anthropic,Claude Opus 4.6,Claude Sonnet 5.5,2,2026-11 … 2026-12,1742,135,135
 OpenAI,GPT-4.1,o4-mini,1,2025-05 … 2025-05,2342,103,103
 OpenAI,o3,o4-mini,1,2025-05 … 2025-05,1111,103,103
-Anthropic,Claude Opus 4.6,Claude Opus 5,2,2026-07 … 2026-08,94,753,94
-OpenAI,GPT-5.6 Terra,GPT-6.1 Terra,1,2026-10 … 2026-10,89,264,89
+OpenAI,GPT-6.1 Sol,GPT-6.3 Astra,1,2026-12 … 2026-12,97,272,97
+Anthropic,Claude Opus 4.5,Claude 3 Opus,1,2026-11 … 2026-11,507,91,91
+Anthropic,Claude Sonnet 4.5,Claude 3 Opus,1,2026-11 … 2026-11,163,91,91
+Anthropic,Claude Opus 4.6,Claude 3 Opus,1,2026-11 … 2026-11,495,91,91
+Anthropic,Claude 3 Opus,Claude Fable 5.2,1,2026-11 … 2026-11,91,1551,91
+Anthropic,Claude Opus 4.7,Claude 3 Opus,1,2026-11 … 2026-11,215,91,91
 OpenAI,GPT-5.6 Luna,GPT-5.6 Sol,2,2026-07 … 2026-08,349,87,87
-Moonshot,Kimi K2.6,Kimi K3.1 Pro,1,2026-10 … 2026-10,388,85,85
+Meta,Muse Spark 1.3,Muse Wonder,1,2026-12 … 2026-12,85,1948,85
+Anthropic,Claude Sonnet 4.5,Claude Sonnet 5.5,1,2026-11 … 2026-11,163,79,79
+Anthropic,Claude Opus 4.7,Claude Sonnet 5.5,1,2026-11 … 2026-11,215,79,79
+Anthropic,Claude Fable 5.1,Claude Opus 5.6,1,2026-12 … 2026-12,78,66,66
+Anthropic,Claude Opus 4.6,Claude Opus 5.6,1,2026-12 … 2026-12,1247,66,66
+Anthropic,Claude Sonnet 4.6,Claude Opus 5.6,1,2026-12 … 2026-12,1108,66,66
+Anthropic,Claude Opus 4.5,Claude Opus 5.6,1,2026-12 … 2026-12,617,66,66
+Anthropic,Claude Fable 5,Claude Opus 5.6,1,2026-12 … 2026-12,677,66,66
+Anthropic,Claude Sonnet 5,Claude Opus 5.6,1,2026-12 … 2026-12,126,66,66
+Anthropic,Claude Opus 5.5,Claude Opus 5.6,1,2026-12 … 2026-12,282,66,66
+Anthropic,Claude Opus 5,Claude Opus 5.6,1,2026-12 … 2026-12,1044,66,66
+Anthropic,Claude Fable 5.2,Claude Opus 5.6,1,2026-12 … 2026-12,117,66,66
+Anthropic,Claude Opus 4.8,Claude Opus 5.6,1,2026-12 … 2026-12,420,66,66
+OpenAI,GPT-5.6 Terra,GPT-6.2 Astra,1,2026-11 … 2026-11,65,237,65
+OpenAI,GPT-5.6 Terra,GPT-6.2 Sol,1,2026-11 … 2026-11,65,266,65
+OpenAI,GPT-5.4,GPT-6.3 Astra,1,2026-12 … 2026-12,62,272,62
+Anthropic,Claude Sonnet 5.5,Claude Opus 5.6,1,2026-12 … 2026-12,56,66,56
 Anthropic,Claude Opus 4,Claude Sonnet 4.5,1,2025-09 … 2025-09,608,55,55
-OpenAI,GPT-5.5,GPT-6.1 Terra,1,2026-10 … 2026-10,49,264,49
-Anthropic,Claude Sonnet 4.6,Claude Opus 5.5,1,2026-10 … 2026-10,327,42,42
-Anthropic,Claude Haiku 4.5,Claude Opus 5.5,1,2026-10 … 2026-10,3128,42,42
-Anthropic,Claude Opus 5.5,Claude Sonnet 5.5,1,2026-10 … 2026-10,42,84,42
-Anthropic,Claude Opus 5.5,Claude 3 Opus,1,2026-10 … 2026-10,42,320,42
-Anthropic,Claude Opus 4.8,Claude Opus 5.5,1,2026-10 … 2026-10,2137,42,42
-Anthropic,Claude Sonnet 5,Claude Opus 5.5,1,2026-10 … 2026-10,319,42,42
-Anthropic,Claude Fable 5,Claude Opus 5.5,1,2026-10 … 2026-10,422,42,42
-Anthropic,Claude Opus 5,Claude Opus 5.5,1,2026-10 … 2026-10,739,42,42
-OpenAI,GPT-5.4,GPT-6.1 Terra,1,2026-10 … 2026-10,32,264,32
-Anthropic,Claude Fable 5.1,Claude Sonnet 5.5,1,2026-09 … 2026-09,136,30,30
+OpenAI,GPT-5,GPT-6.2 Astra,1,2026-12 … 2026-12,50,954,50
+OpenAI,GPT-5,GPT-6.3 Astra,1,2026-12 … 2026-12,50,272,50
+OpenAI,GPT-5,GPT-6.2 Sol,1,2026-12 … 2026-12,50,1194,50
+Anthropic,Claude Opus 5.5,Claude Haiku 5.5,1,2026-11 … 2026-11,392,48,48
+Anthropic,Claude Opus 5,Claude Haiku 5.5,1,2026-11 … 2026-11,946,48,48
+Anthropic,Claude Fable 5.1,Claude Haiku 5.5,1,2026-11 … 2026-11,386,48,48
+Anthropic,Claude Fable 5,Claude Haiku 5.5,1,2026-11 … 2026-11,335,48,48
+Anthropic,Claude Opus 4.8,Claude Haiku 5.5,1,2026-11 … 2026-11,722,48,48
+Anthropic,Claude Sonnet 4.5,Claude Haiku 5.5,1,2026-11 … 2026-11,163,48,48
+Anthropic,Claude Sonnet 5,Claude Haiku 5.5,1,2026-11 … 2026-11,437,48,48
+Anthropic,Claude Opus 4.7,Claude Haiku 5.5,1,2026-11 … 2026-11,215,48,48
+Anthropic,Claude Sonnet 4.6,Claude Haiku 5.5,1,2026-11 … 2026-11,406,48,48
+Anthropic,Claude Opus 4.6,Claude Haiku 5.5,1,2026-11 … 2026-11,495,48,48
+Anthropic,Claude 3 Opus,Claude Haiku 5.5,1,2026-11 … 2026-11,91,48,48
+Anthropic,Claude Haiku 5.5,Claude Fable 5.2,1,2026-11 … 2026-11,48,1551,48
+Anthropic,Claude Sonnet 5.5,Claude Haiku 5.5,1,2026-11 … 2026-11,79,48,48
+Anthropic,Claude Opus 4.5,Claude Haiku 5.5,1,2026-11 … 2026-11,507,48,48
+Anthropic,Claude Haiku 4.5,Claude Haiku 5.5,1,2026-11 … 2026-11,169,48,48

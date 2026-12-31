@@ -24,7 +24,10 @@ from pathlib import Path
 import pandas as pd
 
 REPO_ID = "aidigestorg/ai-village"
+# Pinned export: the dataset is re-exported nightly, so numbers drift without this.
+REVISION = "2982fb538342da3cd5636b2ecef92fce6c8a94ec"  # 2026-12-30
 SUBDIR = "main-village"
+MIN_MSGS = 30  # a model counts as "active" in a month / goal window from this many messages
 TABLES = ["chat_messages", "agents", "chat_rooms", "village_goals", "agent_goals", "villages"]
 SEED = 42
 N_SAMPLES = 10
@@ -33,7 +36,7 @@ SAMPLE_MAX_CHARS = 1200
 
 # ---------------------------------------------------------------- loading
 
-def ensure_data(data_dir: Path) -> None:
+def ensure_data(data_dir: Path, revision: str) -> None:
     data_dir.mkdir(parents=True, exist_ok=True)
     missing = [t for t in TABLES if not (data_dir / f"{t}.jsonl.gz").exists()]
     if not missing:
@@ -42,7 +45,7 @@ def ensure_data(data_dir: Path) -> None:
 
     for t in missing:
         print(f"downloading {t} ...")
-        p = hf_hub_download(REPO_ID, f"{SUBDIR}/{t}.jsonl.gz", repo_type="dataset",
+        p = hf_hub_download(REPO_ID, f"{SUBDIR}/{t}.jsonl.gz", repo_type="dataset", revision=revision,
                             local_dir=data_dir / "_hf")
         Path(p).rename(data_dir / f"{t}.jsonl.gz")
 
@@ -98,7 +101,7 @@ def release_date(model_string: str) -> str | None:
 
 
 # Hand-written summary placed at the top of report.md (numbers checked against the
-# generated tables below on the 2026-11-11 export; re-check after a data refresh).
+# generated tables below on the 2026-12-30 export; re-check after a data refresh).
 CONCLUSIONS = (Path(__file__).parent / "exploration" / "conclusions.md")
 
 
@@ -139,16 +142,21 @@ def fmt_sample(row: pd.Series) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data-dir", type=Path, default=Path("data"))
+    ap.add_argument("--data-dir", type=Path, help="default: data/<revision>")
+    ap.add_argument("--revision", default=REVISION, help="HF dataset commit to use (or 'main' for the latest)")
+    ap.add_argument("--samples-in-report", action="store_true",
+                    help="also paste the message samples into report.md (the dataset is gated: not for a public repo)")
     ap.add_argument("--out", type=Path, default=Path("exploration"))
     ap.add_argument("--old", help="display name of the old model (default: oldest Claude)")
     ap.add_argument("--new", help="display name of the new model (default: newest Claude, same tier)")
     args = ap.parse_args()
 
-    ensure_data(args.data_dir)
-    d = load(args.data_dir)
+    data_dir = args.data_dir or Path("data") / args.revision[:8]
+    ensure_data(data_dir, args.revision)
+    d = load(data_dir)
     out = args.out
-    out.mkdir(parents=True, exist_ok=True)
+    samples_dir = out / "samples"  # git-ignored: verbatim text from a gated dataset
+    samples_dir.mkdir(parents=True, exist_ok=True)
 
     msgs, agents, rooms = d["chat_messages"], d["agents"], d["chat_rooms"]
     vgoals = d["village_goals"]
@@ -204,7 +212,7 @@ def main() -> None:
         import matplotlib.pyplot as plt
         import numpy as np
 
-        fig, ax = plt.subplots(figsize=(14, 15))
+        fig, ax = plt.subplots(figsize=(14, 17))
         vals = np.log10(monthly.values + 1)
         im = ax.imshow(vals, aspect="auto", cmap="viridis")
         ax.set_xticks(range(len(monthly.columns)), monthly.columns, rotation=90)
@@ -225,9 +233,9 @@ def main() -> None:
         heatmap_note = "(matplotlib is not installed — heatmap skipped)"
 
     # concurrency: how many models (>=30 msgs) are active in the same month
-    active = (monthly >= 30)
+    active = (monthly >= MIN_MSGS)
     concurrency = pd.DataFrame({
-        "models_with_30+_msgs": active.sum(),
+        f"models_with_{MIN_MSGS}+_msgs": active.sum(),
         "messages": monthly.sum(),
         "village_goals_started": vgoals.assign(month=pd.to_datetime(vgoals["start_time"], format="mixed")
                                                .dt.to_period("M").astype(str))
@@ -240,7 +248,7 @@ def main() -> None:
         names = grp["name"].tolist()
         for i, x in enumerate(names):
             for y in names[i + 1:]:
-                both = monthly.columns[(monthly.loc[x] >= 30) & (monthly.loc[y] >= 30)]
+                both = monthly.columns[(monthly.loc[x] >= MIN_MSGS) & (monthly.loc[y] >= MIN_MSGS)]
                 if len(both):
                     pairs.append({"vendor": v, "model_a": x, "model_b": y, "shared_months": len(both),
                                   "months": f"{both[0]} … {both[-1]}",
@@ -250,6 +258,30 @@ def main() -> None:
     pairs["min_msgs"] = pairs[["msgs_a", "msgs_b"]].min(axis=1)
     pairs = pairs.sort_values("min_msgs", ascending=False)
     pairs.to_csv(out / "cooccurring_pairs.csv", index=False)
+
+    # goal windows: messages per model while each village goal was in force
+    gw = vgoals.assign(st=pd.to_datetime(vgoals["start_time"], format="mixed"),
+                       en=pd.to_datetime(vgoals["end_time"], format="mixed").fillna(pd.Timestamp.max.floor("s")))
+    gw = gw.sort_values("st")
+    windows, by_model = [], {}
+    for _, g in gw.iterrows():
+        w = am[(am["ts"] >= g["st"]) & (am["ts"] < g["en"])]
+        if w.empty:
+            continue
+        counts = w["name"].value_counts()
+        main_room = w["room"].value_counts().index[0]
+        in_main = w.loc[w["room"] == main_room, "name"].value_counts()
+        key = f"{g['st']:%Y-%m-%d}"
+        by_model[key] = counts
+        windows.append({"start": key, "end": f"{g['en']:%Y-%m-%d}", "goal": g["goal"].strip().replace("|", "/")[:90],
+                        "messages": len(w), "models": int((counts >= MIN_MSGS).sum()),
+                        "main_room": main_room, "main_room_%": round(100 * in_main.sum() / len(w)),
+                        "models_in_main_room": int((in_main >= MIN_MSGS).sum())})
+    windows = pd.DataFrame(windows)
+    windows.to_csv(out / "goal_windows.csv", index=False)
+    by_model = pd.DataFrame(by_model).reindex(order).fillna(0).astype(int)
+    by_model.index.name = "name"
+    by_model.to_csv(out / "goal_windows_by_model.csv")
 
     # ---- 4. oldest vs newest model of one family (Claude)
     claude = models[(models["vendor"] == "Anthropic") & (~models["model_string"].str.startswith("claude-code::"))].copy()
@@ -279,7 +311,7 @@ def main() -> None:
             pool = pool[pool["month"].isin(overlap)]
         smp = pool.sample(n=min(N_SAMPLES, len(pool)), random_state=SEED).sort_values("ts")
         smp[["ts", "room", "len", "content"]].to_csv(
-            out / f"samples_{re.sub(r'[^a-z0-9]+', '_', name.lower()).strip('_')}.csv", index=False)
+            samples_dir / f"{re.sub(r'[^a-z0-9]+', '_', name.lower()).strip('_')}.csv", index=False)
         body = "\n".join(f"{i}. " + fmt_sample(r) for i, (_, r) in enumerate(smp.iterrows(), 1))
         sample_parts.append(f"### {name} (`{pool['model_string'].iloc[0]}`) — "
                             f"{len(pool):,} messages in pool\n\n{body}")
@@ -309,6 +341,13 @@ def main() -> None:
     pair_goals["start_time"] = pair_goals["start_time"].str[:10]
     pair_goals["end_time"] = pair_goals["end_time"].fillna("(ongoing)").str[:10]
 
+    sample_text = "\n".join(sample_parts)
+    (samples_dir / "samples.md").write_text(sample_text, encoding="utf-8")
+    if not args.samples_in_report:
+        sample_text = ("The samples themselves are written to `exploration/samples/` and are not committed: the dataset is "
+                       "gated and this repository is public. Run `explore.py` to regenerate them.")
+    pair_goals_text = md_table(pair_goals, index=False) if len(pair_goals) else "none"
+
     conclusions = CONCLUSIONS.read_text(encoding="utf-8") if CONCLUSIONS.exists() else ""
     report = f"""# AI Village — exploration for cross-generation style comparison
 
@@ -316,7 +355,8 @@ def main() -> None:
 
 ---
 
-Data: `{REPO_ID}` (gated HF dataset), village `main-village`, files `{', '.join(TABLES)}`.
+Data: AI Digest, "AI Village dataset", 2026, https://theaidigest.org/village.
+Source: `{REPO_ID}` (gated HF dataset), revision `{args.revision}`, village `main-village`, files `{', '.join(TABLES)}`.
 Generated by `explore.py` (random seed {SEED}). Speech = `chat_messages` (group chat between agents and humans).
 
 ## 1. Tables and fields
@@ -329,8 +369,9 @@ so "agent" and "model" are interchangeable here. {empty_agent:,} agent messages 
 
 {chr(10).join(field_sections)}
 
-Not used here (large): `events` (518k), `computer_use_turns` (4.1M, 4.5 GB), `computer_use_sessions`,
-`agent_memories` (3.5 GB), `claude_code_messages`, `summaries`, `village-transcript.json`.
+Not used here: `events`, `computer_use_turns`, `computer_use_sessions`, `agent_memories` (the last three are
+large, up to several GB), `llm_calls`, `claude_code_messages`, `summaries`, `village-transcript.json`,
+and the separate side villages (`open-chat-village`, `swarm-village`, etc.).
 
 ## 2. Models and message counts
 
@@ -357,6 +398,13 @@ side's message count (all pairs: `cooccurring_pairs.csv`):
 
 {md_table(pairs.head(25), index=False)}
 
+### Goal windows
+
+Messages while each village goal was in force (timestamps as in the data). `models` = models with ≥{MIN_MSGS} messages;
+`models_in_main_room` = the same, counting only the busiest room. Per model: `goal_windows_by_model.csv`.
+
+{md_table(windows, index=False)}
+
 ## 4. Oldest vs newest model of one family: {old_name} vs {new_name}
 
 Family: Anthropic Claude (the Claude Code harness agent is excluded). Oldest by model generation: **{old_name}**;
@@ -367,7 +415,7 @@ Messages per month for the pair:
 {md_table(pair)}
 
 Overlapping months: {', '.join(overlap) if overlap else 'none'}. Samples below are drawn **only from overlapping months**
-(10 random non-empty messages each, seed {SEED}; texts longer than {SAMPLE_MAX_CHARS} chars truncated; CSVs `samples_*.csv`).
+(10 random non-empty messages each, seed {SEED}; texts longer than {SAMPLE_MAX_CHARS} chars truncated).
 
 Count and median length per month in the overlap:
 
@@ -377,16 +425,16 @@ Rooms in the overlap:
 
 {md_table(pair_rooms)}
 
-Village goals active in the overlap window (since 2026-07-06 the village goal is "each agent maximizes its
-own assigned goal", so per-agent goals matter):
+Village goals active in the overlap window (from 2026-07-06 to 2026-11-09 the village goal was "each agent
+maximizes its own assigned goal", so per-agent goals matter for that period only):
 
 {md_table(goals_in_overlap, index=False)}
 
-Per-agent goals of the pair:
+Individual goals the pair ever had:
 
-{md_table(pair_goals, index=False)}
+{pair_goals_text}
 
-{chr(10).join(sample_parts)}
+{sample_text}
 """
     (out / "report.md").write_text(report, encoding="utf-8")
     print(f"written {out / 'report.md'}")
