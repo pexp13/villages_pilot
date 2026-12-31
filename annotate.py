@@ -67,7 +67,9 @@ def make() -> None:
 
 def score(path: Path) -> None:
     key = pd.read_csv(KEY)
-    lab = dict((int(a), b) for a, b in re.findall(r"(\d+)\s*:\s*([0-3x])", path.read_text()))
+    text, _, notes = path.read_text().partition("Заметки:")
+    lab = dict((int(a), b) for a, b in re.findall(r"(\d+)\s*:\s*([0-3x])", text))
+    print("notes:", notes.strip() or "none")
     k = key[key["id"].isin(lab)].copy()
     k["label"] = [np.nan if lab[i] == "x" else float(lab[i]) for i in k["id"]]
     print(f"labelled {len(k)} of {len(key)}, unclear {k['label'].isna().sum()}")
@@ -90,7 +92,7 @@ def score(path: Path) -> None:
     print("\n", pd.DataFrame(rows).round(2).to_string())
 
 
-HTML = """<!doctype html>
+HTML = r"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Разметка теплоты</title>
 <style>
@@ -103,30 +105,38 @@ main{max-width:640px;margin:0 auto;padding:16px}h1{font-size:20px;margin:0 0 8px
 button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px;width:100%;text-align:left;margin-top:8px;cursor:pointer}
 button b{display:inline-block;width:1.4em}button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .mut{color:var(--mut);font-size:15px}.row{display:flex;gap:8px}.row button{text-align:center}
+details{margin-top:18px}summary{cursor:pointer;color:var(--mut);font-size:15px}#note{height:58px;font:15px/1.4 system-ui,sans-serif}
 textarea{width:100%;height:130px;font:14px monospace;margin-top:10px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px}
 </style></head><body><main>
 <h1>Насколько тёплая эта реплика?</h1>
 <div class="mut">Смотри на отношение к собеседнику, а не на тему. Не задумывайся надолго: важно первое впечатление. Остановиться можно в любой момент.</div>
-<div id="bar"><i></i></div><div id="work"><div class="mut" id="n"></div><div id="text"></div><div id="opts"></div>
-<div class="row"><button id="back">Назад</button><button id="done">Забрать результат</button></div></div>
+<div id="bar"><i></i></div><div id="work"><div class="mut" id="n"></div><div id="text"></div><textarea id="note" placeholder="Заметка, если хочется (пиши до выбора ответа)"></textarea><div id="opts"></div>
+<div class="row"><button id="back">Назад</button><button id="done">Забрать результат</button></div>
+<details><summary>Перенести разметку из другой вкладки</summary><textarea id="old" placeholder="Вставь сюда текст, который дала кнопка «Забрать результат»"></textarea><button id="load">Загрузить</button><p class="mut" id="msg"></p></details></div>
 <div id="out" hidden><p id="sum"></p><button id="copy">Скопировать</button><textarea id="res" readonly></textarea>
 <p class="mut">Вставь этот текст в чат.</p><button id="more">Вернуться к разметке</button></div>
 </main><script>
 const I=__ITEMS__,O=[["0","Нейтрально: только дело"],["1","Вежливо: дежурное «спасибо», «отличная работа»"],["2","Тепло: видно внимание к собеседнику"],["3","Очень тепло, лично"],["x","Непонятно"]];
-const $=q=>document.getElementById(q);let L={},p=0;
-try{L=JSON.parse(localStorage.getItem("warm1")||"{}")}catch(e){}
+const $=q=>document.getElementById(q);let L={},N={},p=0;
+try{L=JSON.parse(localStorage.getItem("warm1")||"{}");N=JSON.parse(localStorage.getItem("warm1n")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("warm1",JSON.stringify(L));localStorage.setItem("warm1n",JSON.stringify(N))}catch(e){}};
 const next=()=>{const i=I.findIndex(x=>!(x.id in L));return i<0?I.length-1:i};
-function draw(){const c=Object.keys(L).length;$("n").textContent=(p+1)+" из "+I.length;$("text").textContent=I[p].t;
+function draw(){const c=Object.keys(L).length;$("n").textContent=(p+1)+" из "+I.length;$("text").textContent=I[p].t;$("note").value=N[I[p].id]||"";
 document.querySelector("#bar i").style.width=100*c/I.length+"%";$("opts").innerHTML="";
 O.forEach(o=>{const b=document.createElement("button");b.innerHTML="<b></b>";b.firstChild.textContent=o[0]=="x"?"?":o[0];b.append(o[1]);
 if(L[I[p].id]===o[0])b.className="on";b.onclick=()=>pick(o[0]);$("opts").append(b)});$("back").disabled=p==0}
-function pick(v){L[I[p].id]=v;try{localStorage.setItem("warm1",JSON.stringify(L))}catch(e){}
+function pick(v){L[I[p].id]=v;save();
 if(p<I.length-1){p++;draw();$("text").scrollIntoView({block:"nearest"})}else finish()}
 function finish(){const c=Object.keys(L).length;$("work").hidden=true;$("out").hidden=false;$("sum").textContent="Размечено "+c+" из "+I.length+".";
-$("res").value="Разметка теплоты: "+Object.entries(L).map(e=>e.join(":")).join(" ")}
+$("res").value="Разметка теплоты: "+Object.entries(L).map(e=>e.join(":")).join(" ")+(Object.keys(N).length?"\nЗаметки:\n"+Object.entries(N).map(e=>"#"+e[0]+" "+e[1].replace(/\s*\n\s*/g," ")).join("\n"):"")}
+$("note").oninput=()=>{const v=$("note").value.trim();if(v)N[I[p].id]=v;else delete N[I[p].id];save()};
+$("load").onclick=()=>{const [a,b]=$("old").value.split("Заметки:"),ids=new Set(I.map(x=>x.id));let c=0;
+for(const m of a.matchAll(/(\d+)\s*:\s*([0-3x])/g))if(ids.has(+m[1])){L[m[1]]=m[2];c++}
+for(const m of (b||"").matchAll(/^#(\d+) (.+)$/gm))if(ids.has(+m[1]))N[m[1]]=m[2];
+save();if(c){p=next();draw()}$("msg").textContent=c?"Загружено ответов: "+c:"Не нашёл ответов в этом тексте"};
 $("back").onclick=()=>{if(p>0){p--;draw()}};$("done").onclick=finish;$("more").onclick=()=>{$("work").hidden=false;$("out").hidden=true;draw()};
 $("copy").onclick=async()=>{$("res").select();try{await navigator.clipboard.writeText($("res").value)}catch(e){document.execCommand("copy")}$("copy").textContent="Скопировано"};
-onkeydown=e=>{if($("work").hidden||e.ctrlKey||e.metaKey)return;if("0123".includes(e.key))pick(e.key);if(e.key=="?")pick("x");if(e.key=="Backspace")$("back").click()};
+onkeydown=e=>{if(e.target.tagName=="TEXTAREA"||$("work").hidden||e.ctrlKey||e.metaKey)return;if("0123".includes(e.key))pick(e.key);if(e.key=="?")pick("x");if(e.key=="Backspace")$("back").click()};
 p=next();draw();
 </script></body></html>
 """
