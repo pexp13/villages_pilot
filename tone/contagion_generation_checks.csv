@@ -1,0 +1,16 @@
+check,scope,n,old_effect,new_minus_old,lo,hi,p
+main,from July,19750,0.0825,-0.0805,-0.1138,-0.0473,
+PLACEBO: message before A,from July,19264,0.0378,-0.0224,-0.0529,0.0081,
+"same pair, same day",from July,19750,0.0676,-0.0758,-0.1085,-0.0431,
+"no thanks in A, positive words",from July,14162,0.1403,-0.101,-0.1371,-0.0648,
+"same, only words A did not use",from July,14162,0.0593,-0.0851,-0.1243,-0.0459,
+no ceiling or floor (20-80% warm),from July,12250,0.1006,-0.0901,-0.1335,-0.0467,
+leave one model out: weakest without GPT-6.1 Terra,from July,19750,,-0.0703,,,
+main,shared goals only,9233,0.1032,-0.1123,-0.1557,-0.0689,
+PLACEBO: message before A,shared goals only,9098,0.0502,-0.0442,-0.0829,-0.0055,
+"same pair, same day",shared goals only,9233,0.0906,-0.1055,-0.1429,-0.0681,
+"no thanks in A, positive words",shared goals only,6397,0.1055,-0.0792,-0.1328,-0.0255,
+"same, only words A did not use",shared goals only,6397,0.0241,-0.0665,-0.1229,-0.0101,
+no ceiling or floor (20-80% warm),shared goals only,4840,0.1194,-0.1199,-0.1825,-0.0574,
+leave one model out: weakest without GPT-6.1 Terra,shared goals only,9233,,-0.0989,,,
+by model: permutation inside vendor,from July,33,,-0.0979,,,0.0014

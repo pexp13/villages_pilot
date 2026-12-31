@@ -1,0 +1,2 @@
+test,n,coef,lo,hi
+distance to village ~ log age (agent and month FE),321,-0.033,-0.109,0.042

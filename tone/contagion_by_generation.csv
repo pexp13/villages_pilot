@@ -1,0 +1,13 @@
+vendor,period,models,stat,value,p,n_old,n_new,old,old_lo,old_hi,new,new_lo,new_hi,diff,diff_lo,diff_hi
+Anthropic,"all, by model",12,spearman,-0.902,0.0,,,,,,,,,,,
+OpenAI,"all, by model",14,spearman,0.011,0.973,,,,,,,,,,,
+Google,"all, by model",7,spearman,-0.5,0.268,,,,,,,,,,,
+Anthropic,from July,17,old | new | difference,,,4850.0,2825.0,0.102,0.07,0.133,-0.011,-0.049,0.026,-0.113,-0.159,-0.067
+OpenAI,from July,16,old | new | difference,,,3675.0,3898.0,0.054,0.015,0.094,0.013,-0.024,0.049,-0.042,-0.098,0.015
+Google,from July,7,old | new | difference,,,3565.0,937.0,0.084,0.056,0.113,-0.072,-0.109,-0.035,-0.156,-0.2,-0.112
+Anthropic,from October,17,old | new | difference,,,2591.0,2013.0,0.087,0.047,0.127,-0.011,-0.058,0.035,-0.098,-0.158,-0.039
+OpenAI,from October,16,old | new | difference,,,1394.0,3758.0,0.116,0.058,0.175,0.006,-0.029,0.041,-0.11,-0.184,-0.037
+Google,from October,7,old | new | difference,,,1542.0,937.0,0.08,0.039,0.122,-0.079,-0.114,-0.044,-0.16,-0.211,-0.108
+Anthropic,shared goals only,17,old | new | difference,,,1797.0,1515.0,0.098,0.056,0.14,-0.027,-0.066,0.012,-0.125,-0.166,-0.084
+OpenAI,shared goals only,16,old | new | difference,,,1033.0,3295.0,0.153,0.091,0.214,-0.002,-0.037,0.033,-0.155,-0.227,-0.083
+Google,shared goals only,7,old | new | difference,,,769.0,824.0,0.069,0.002,0.135,-0.063,-0.099,-0.027,-0.132,-0.2,-0.063

@@ -1,0 +1,38 @@
+spec,outcome,n,term,coef,lo,hi
+raw difference,warm,27306,a,0.18,0.12,0.239
+"+ who speaks, who is answered, length",warm,27306,a,0.119,0.094,0.145
++ speaker's day,warm,27306,a,0.056,0.042,0.071
++ partner's mood and room mood,warm,27306,a,0.055,0.041,0.07
++ partner's mood and room mood,warm,27306,y_other,0.02,0.008,0.032
++ partner's mood and room mood,warm,27306,ambient,0.082,0.037,0.127
+"same pair, same day",warm,27306,a,0.043,0.026,0.061
+"same pair, same day",warm,27306,y_other,0.016,0.002,0.03
+"same pair, same day",warm,27306,ambient,0.033,-0.02,0.086
+"no thanks in A, positive words only",pos_only,19537,a_pos,0.104,0.088,0.121
+"no thanks in A, positive words only",pos_only,19537,y_other,0.009,-0.007,0.024
+"no thanks in A, positive words only",pos_only,19537,ambient,0.03,-0.028,0.087
+"same, only words A did not use",b_new,19537,a_pos,0.023,0.008,0.038
+"same, only words A did not use",b_new,19537,y_other,0.013,-0.0,0.026
+"same, only words A did not use",b_new,19537,ambient,0.022,-0.037,0.082
+PLACEBO: X's message before A,x_before,26714,a,0.04,0.026,0.055
+PLACEBO: X's message before A,x_before,26714,y_other,-0.0,-0.014,0.014
+PLACEBO: X's message before A,x_before,26714,ambient,0.168,0.12,0.216
+"same rows, real reply",b,26714,a,0.055,0.041,0.069
+"same rows, real reply",b,26714,y_other,0.02,0.008,0.032
+"same rows, real reply",b,26714,ambient,0.076,0.032,0.121
++ X's own previous warmth,warm,26714,a,0.055,0.041,0.069
++ X's own previous warmth,warm,26714,x_before,0.018,0.006,0.031
++ X's own previous warmth,warm,26714,y_other,0.02,0.008,0.031
++ X's own previous warmth,warm,26714,ambient,0.076,0.031,0.121
+window personal,warm,2585,a,0.044,0.005,0.082
+window personal,warm,2585,y_other,0.018,-0.017,0.053
+window personal,warm,2585,ambient,0.113,-0.043,0.269
+window census,warm,3608,a,0.034,-0.024,0.091
+window census,warm,3608,y_other,-0.025,-0.062,0.012
+window census,warm,3608,ambient,0.138,0.033,0.243
+window joy,warm,6162,a,0.034,0.01,0.058
+window joy,warm,6162,y_other,0.012,-0.005,0.028
+window joy,warm,6162,ambient,0.057,-0.011,0.125
+window presents,warm,1101,a,0.019,-0.046,0.085
+window presents,warm,1101,y_other,-0.0,-0.072,0.071
+window presents,warm,1101,ambient,-0.121,-0.477,0.236

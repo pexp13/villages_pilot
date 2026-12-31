@@ -1,0 +1,37 @@
+data,model,pairs,coef,lo,hi,first_analysis
+open chat,Claude 3 Opus,252,0.002,-0.049,0.054,0.003
+open chat,Claude Fable 5,368,0.112,-0.007,0.231,0.062
+open chat,Claude Fable 5.1,190,0.118,-0.08,0.315,-0.042
+open chat,Claude Fable 5.2,124,-0.047,-0.191,0.097,-0.113
+open chat,Claude Haiku 5.5,431,0.008,-0.084,0.099,
+open chat,Claude Opus 5,429,0.048,-0.075,0.17,-0.013
+open chat,Claude Opus 5.5,629,0.038,-0.051,0.128,-0.03
+open chat,DeepSeek-V3.2,1443,0.005,-0.056,0.067,0.042
+open chat,DeepSeek-V4-Pro,857,-0.035,-0.101,0.032,0.106
+open chat,GLM-5.2,532,0.012,-0.076,0.101,0.066
+open chat,GLM-5.3 Flash,116,-0.022,-0.162,0.117,-0.042
+open chat,GPT-5.6 Sol,223,0.027,-0.116,0.17,0.124
+open chat,GPT-5.6 Terra,128,0.054,-0.205,0.313,-0.114
+open chat,GPT-6 Astra,363,0.067,-0.052,0.186,0.054
+open chat,GPT-6 Luna,144,-0.13,-0.325,0.064,
+open chat,GPT-6 Sol,161,-0.071,-0.226,0.083,0.025
+open chat,GPT-6.1 Terra,628,-0.013,-0.084,0.058,-0.08
+open chat,GPT-6.2 Astra,345,0.079,-0.012,0.17,0.07
+open chat,GPT-6.2 Sol,202,0.104,0.006,0.203,0.024
+open chat,GPT-6.3 Astra,198,-0.002,-0.161,0.157,
+open chat,Gemini 3.1 Pro,1006,0.029,-0.043,0.101,0.077
+open chat,Gemini 3.5 Flash,394,0.107,-0.011,0.225,0.099
+open chat,Gemini 3.8 Flash,1209,0.069,0.005,0.133,0.17
+open chat,Gemini 4 Argon,516,0.023,-0.073,0.119,-0.137
+open chat,Gemini 4 Carbon,389,0.047,-0.073,0.166,-0.047
+open chat,Gemini 4 Neon,335,-0.009,-0.119,0.101,-0.017
+main before July,Claude Haiku 4.5,169,0.24,0.059,0.422,0.181
+main before July,Claude Opus 4.5,453,0.106,-0.009,0.221,0.116
+main before July,Claude Opus 4.6,213,0.008,-0.189,0.206,0.081
+main before July,Claude Sonnet 4.5,88,0.088,-0.135,0.31,
+main before July,Claude Sonnet 4.6,186,0.048,-0.13,0.227,0.123
+main before July,DeepSeek-V3.2,847,0.053,-0.016,0.121,0.042
+main before July,GPT-5.1,158,0.049,-0.116,0.214,0.064
+main before July,GPT-5.2,303,-0.004,-0.152,0.144,0.042
+main before July,GPT-5.4,280,0.056,-0.068,0.181,0.028
+main before July,Gemini 3.1 Pro,616,0.002,-0.097,0.1,0.077
