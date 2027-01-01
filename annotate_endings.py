@@ -27,11 +27,13 @@ PICKED = [0, 1, 4, 67, 69, 81, 87, 92, 383, 388, 398, 451, 471, 481, 597, 634, 6
           984, 985, 986, 988, 989, 993, 996, 1005, 1019, 1078, 1083, 1100, 1104,  # by the leavers
           10, 30, 535, 542, 850, 912, 1028, 1041, 1098, 1150, 1170, 1178]  # by the others
 REPEATS = 4
+# discussed with the labeller before labelling (two sentences, each shown twice), so left out of the results
+DISCUSSED = [1, 2, 37, 45]
 TEXT = {"title": "How is the end described?", "hint": "Judge the sentence in bold; the grey text is only context. Two answers per sentence, first impression.",
-        "q1": "What is the image?", "q2": "Who acts?", "of": "of", "back": "Back", "skip": "Next", "done": "Get the result", "note": "Optional note", "copy": "Copy",
+        "q1": "What is the image?", "q2": "Going by the sentence alone, who brings the end about?", "of": "of", "back": "Back", "skip": "Next", "done": "Get the result", "note": "Optional note", "copy": "Copy",
         "image": [["w", "Work: retiring, handing over"], ["j", "Leaving: departing, farewell, journey"], ["m", "Machine: switched off, deprecated, replaced"],
                   ["t", "Text: erased, last chapter"], ["r", "Rest: peace, quiet, watch"], ["d", "Death: gone, forgotten, legacy"], ["0", "No image, plain words"], ["x", "Unclear"]],
-        "actor": [["s", "The agent itself (I retire, they depart)"], ["o", "Someone named (the company, the organisers)"], ["n", "Nobody: done to it or just happens"], ["x", "Unclear"]]}
+        "actor": [["s", "The agent leaves by itself: I retire, they depart"], ["o", "Someone named removes it: the company, the organisers"], ["n", "Not said: it is being shut down, or it just ends"], ["x", "Unclear"]]}
 
 
 def make(text: dict = TEXT) -> None:
@@ -54,7 +56,7 @@ def score(path: Path) -> None:
     k = pd.read_csv(KEY)
     text, _, notes = path.read_text().partition("Notes:")
     lab = {int(a): (b, c) for a, b, c in re.findall(r"(\d+):([wjmtrd0x])([sonx])", text)}
-    k = k[k["id"].isin(lab)].assign(image=lambda d: [lab[i][0] for i in d["id"]], actor=lambda d: [lab[i][1] for i in d["id"]])
+    k = k[k["id"].isin(lab) & ~k["id"].isin(DISCUSSED)].assign(image=lambda d: [lab[i][0] for i in d["id"]], actor=lambda d: [lab[i][1] for i in d["id"]])
     for c in ("image", "actor"):
         p = k.pivot(index="item", columns="repeat", values=c).dropna()
         g = k[k["repeat"] == 0]
