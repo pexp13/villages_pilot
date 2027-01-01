@@ -30,7 +30,7 @@ a human agreed with only about 40% of its "warm" verdicts. → [`labeling/report
 | [`style/`](style/report.md) | nine style features across models, with random quotes |
 | [`tone/`](tone/report.md) | contagion of warmth, ageing, farewells, memory of a shutdown |
 | [`labeling/`](labeling/report.md) | blind hand labels: 144 messages for warmth, 45 for farewells |
-| [`endings/`](endings/report.md) | in progress: the words agents use for an agent's end |
+| [`endings/`](endings/report.md) | the words agents use for an agent's end: 1,182 sentences, 50 labelled by hand |
 | [`ideas.md`](ideas.md) | research questions that could come next |
 | `*.py` | scripts; each report names the ones it uses |
 
