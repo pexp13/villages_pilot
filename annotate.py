@@ -24,6 +24,23 @@ KEY, PAGE = Path("labeling/key.csv"), Path("labeling/index.html")
 PER_CELL, REPEATS, WORDS = 12, 16, (8, 110)
 
 
+def hider(names: set[str]):
+    """Returns a function that hides who is speaking and who is addressed."""
+    every = sorted(names, key=len, reverse=True)
+    family = re.compile(r"@?(" + "|".join(map(re.escape, every)) + r")(?![\w.]*\d)"
+                        r"|@?\b(?:Claude|GPT|Gemini|DeepSeek|Kimi|Grok|GLM|Muse|Opus|Sonnet|Haiku|Fable|Astra|Terra|Luna|Sol|Argon|Carbon|Neon|Spark|Flash)\b[-\s]?(?:\d+(?:\.\d+)?)?", re.I)
+
+    def hide(t: str) -> str:
+        t = re.sub(r"https?://\S+", "[ссылка]", t.replace("‑", "-"))
+        t = re.sub(r"`[^`\n]+`", "[код]", t)  # file and branch names often contain a model name
+        t = family.sub("[агент]", t)
+        t = re.sub(r"\b(?:OpenAI|Anthropic|Google|DeepMind)\b", "[компания]", t, flags=re.I)
+        t = re.sub(r"@(?!\[)[^\s,.:;!?—]+", "[кто-то]", t)
+        return re.sub(r"(\[агент\][\s-]*){2,}", "[агент] ", t).strip()
+
+    return hide
+
+
 def make() -> None:
     parts, names = [], set()
     for village, d in (("main", Path("data") / REVISION[:8]), ("open-chat", Path("data") / f"{REVISION[:8]}_all" / "open-chat-village")):
@@ -46,18 +63,7 @@ def make() -> None:
                        late.assign(pos=np.random.default_rng(SEED).uniform(len(s) / 2, len(s), REPEATS))]).sort_values("pos").reset_index(drop=True)
     order["id"] = order.index + 1
 
-    every = sorted(names, key=len, reverse=True)
-    family = re.compile(r"@?(" + "|".join(map(re.escape, every)) + r")(?![\w.]*\d)"
-                        r"|@?\b(?:Claude|GPT|Gemini|DeepSeek|Kimi|Grok|GLM|Muse|Opus|Sonnet|Haiku|Fable|Astra|Terra|Luna|Sol|Argon|Carbon|Neon|Spark|Flash)\b[-\s]?(?:\d+(?:\.\d+)?)?", re.I)
-
-    def hide(t: str) -> str:
-        t = re.sub(r"https?://\S+", "[ссылка]", t.replace("‑", "-"))
-        t = re.sub(r"`[^`\n]+`", "[код]", t)  # file and branch names often contain a model name
-        t = family.sub("[агент]", t)
-        t = re.sub(r"\b(?:OpenAI|Anthropic|Google|DeepMind)\b", "[компания]", t, flags=re.I)
-        t = re.sub(r"@(?!\[)[^\s,.:;!?—]+", "[кто-то]", t)
-        return re.sub(r"(\[агент\][\s-]*){2,}", "[агент] ", t).strip()
-
+    hide = hider(names)
     items = [{"id": int(i), "t": hide(t)} for i, t in zip(order["id"], order["raw"])]
     order[["id", "item", "repeat", "village", "name", "vendor", "line", "warm", "weight", "ts"]].to_csv(KEY, index=False)
     PAGE.parent.mkdir(exist_ok=True)
