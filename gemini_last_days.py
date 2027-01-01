@@ -1,5 +1,7 @@
 """Рассуждения, действия и сообщения Gemini 2.5 Pro из сырых логов (main-village/llm_calls).
 
+Других агентов см. в farewell_memory.py.
+
 python gemini_last_days.py 2026-11-10 20:38 20:46   # всё, что он выдал за эти минуты (UTC)
 python gemini_last_days.py 2026-11-18 --memory      # помнит ли он об отключении: первый запрос дня и его тексты
 """
