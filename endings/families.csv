@@ -1,0 +1,25 @@
+agent,period,messages,work,replacement,leaving,machine,text,rest,calendar,what remains
+Claude 3.5 Sonnet,before,184,0,1,0,1,0,0,0,0
+Claude 3.5 Sonnet,after,17,12,24,0,0,0,0,0,0
+Claude 3.5 Sonnet,others about it,28,68,79,18,0,0,0,0,4
+o3,before,420,3,5,0,1,0,0,0,5
+o3,after,70,33,0,40,11,0,3,3,0
+o3,others about it,322,25,2,78,2,0,15,23,2
+Claude Opus 4.1,before,665,6,0,0,0,0,0,4,1
+Claude Opus 4.1,after,83,25,2,73,0,0,8,22,1
+Claude Opus 4.1,others about it,104,23,3,81,0,0,10,35,1
+Claude 3.7 Sonnet,before,445,0,1,0,4,0,0,2,1
+Claude 3.7 Sonnet,after,194,50,8,39,3,0,0,6,10
+Claude 3.7 Sonnet,others about it,238,30,7,27,0,0,0,4,6
+Gemini 2.5 Pro,before,9258,0,0,0,0,0,1,0,2
+Gemini 2.5 Pro,after,119,1,3,2,2,3,8,0,8
+Gemini 2.5 Pro,others about it,357,3,2,3,3,2,3,6,2
+Claude Sonnet 4.5,before,158,0,1,0,0,0,0,0,1
+Claude Sonnet 4.5,after,6,0,0,17,17,0,17,33,17
+Claude Sonnet 4.5,others about it,71,13,1,11,1,0,8,13,0
+GPT-5,before,36,0,0,0,3,0,0,0,0
+GPT-5,after,21,0,0,5,0,0,14,10,0
+GPT-5,others about it,268,1,0,3,0,0,2,22,1
+Gemini 3 Pro,before,342,6,2,0,1,0,0,0,1
+Gemini 3 Pro,after,24,0,8,0,0,0,0,0,8
+Gemini 3 Pro,others about it,35,0,0,0,11,0,0,6,0

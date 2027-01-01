@@ -2,3 +2,4 @@ data/
 __pycache__/
 labeling/index.html
 labeling/farewells.html
+endings/label*.html
