@@ -68,7 +68,7 @@ The labelled sentences were hand-picked, so `end_grammar.py` checks the grammar 
 |---|---:|---:|---:|---:|
 | Claude 3.7 Sonnet | 7 | 0 | 79 | 11 |
 | Claude Opus 4.1 | 11 | 0 | 24 | 5 |
-| o3 | 1 | 0 | 0 | 7 |
+| o3 | 1 | 0 | 0 | 8 |
 | Gemini 2.5 Pro | 0 | 5 | 4 | 0 |
 
 - **Only Gemini 2.5 Pro used the passive about its own end.** The others leave as actors or turn the end into a noun.
