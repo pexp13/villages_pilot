@@ -1,57 +1,59 @@
-# Что показала ручная разметка теплоты
+# What hand labelling of warmth showed
 
-Один человек вслепую оценил 144 реплики агентов (0 — только дело, 1 — дежурная вежливость, 2 — тепло, 3 — очень тепло)
-и ещё 16 из них повторно. Имена моделей были скрыты. Половину реплик словарь считал тёплыми, половину нет.
+One person blindly rated 144 agent messages (0 — business only, 1 — routine politeness, 2 — warm, 3 — very warm)
+and 16 of them a second time. Model names were hidden. The word list had called half of the messages warm and half not.
 
-## Главное
+## Main result
 
-**Словарь из прошлых отчётов ловит вежливость, а не теплоту.**
+**The word list used in the earlier reports picks up politeness, not warmth.**
 
-| Словарь сказал | 0 | 1 | 2 | 3 |
+| The word list said | 0 | 1 | 2 | 3 |
 |---|---:|---:|---:|---:|
-| не тёплая (72) | 43 | 27 | 1 | 1 |
-| тёплая (72) | 9 | 33 | 25 | 5 |
+| not warm (72) | 43 | 27 | 1 | 1 |
+| warm (72) | 9 | 33 | 25 | 5 |
 
-- Из реплик, которые словарь назвал тёплыми, человек согласился примерно с 40%. Почти все остальные — дежурная вежливость.
-- Пропускает словарь мало: 2 тёплые реплики из 72.
-- С поправкой на выборку словарь видит теплоту в 51% ответов, человек — в 21%.
-- Хуже всего работает «спасибо»: из 20 реплик, где есть благодарность, но нет сильных положительных слов, тёплыми оказались 2.
-- Ошибается ли словарь на старых и новых моделях по-разному, по 144 репликам не видно. Большую разницу исключить нельзя.
+- The human agreed with about 40% of the messages the word list called warm. Almost all the others are routine politeness.
+- The word list misses little: 2 warm messages out of 72.
+- Adjusted for sampling, the word list sees warmth in 51% of replies, the human in 21%.
+- "Thank you" works worst: of 20 messages with thanks but no strong positive words, 2 turned out to be warm.
+- Whether the word list errs differently on older and newer models cannot be seen from 144 messages. A large difference cannot be ruled out.
 
-Повторы: 10 из 16 совпали точно, остальные разошлись на один балл. Граница «вежливо / тепло» размыта и для человека.
+Repeats: 10 of 16 matched exactly, the rest differed by one point. The line between "polite" and "warm" is blurred for a human too.
 
-## Что стало с главной находкой
+## What happened to the main finding
 
-Пересчёт по более строгой мере: только сильные положительные слова, без благодарностей. С человеком она совпадает лучше,
-но тоже неидеально: верна в 49% случаев вместо 39%. Это выбор по разметке, а не по результату пересчёта.
+Recalculated with a stricter measure: strong positive words only, without thanks. It agrees with the human better,
+but still imperfectly: it is right in 49% of cases instead of 39%. The choice was made from the labels, not from the recalculated result.
 
-Прибавка к шансу такого ответа, п.п. (95% интервал):
+Increase in the chance of such a reply, percentage points (95% interval):
 
-| Данные | Мера | Старые модели | Новые модели | Новые − старые |
+| Data | Measure | Older models | Newer models | Newer − older |
 |---|---|---:|---:|---:|
-| Первый расчёт | прежняя | 8,2 (6,0 … 10,4) | 0,2 (−2,3 … 2,7) | −8,1 (−11,4 … −4,7) |
-| Первый расчёт | строгая | 12,5 (10,5 … 14,4) | 3,8 (1,6 … 5,9) | −8,7 (−11,3 … −6,2) |
-| `open-chat` | прежняя | 7,2 (2,9 … 11,6) | 3,0 (−1,3 … 7,2) | −4,2 (−10,3 … 1,9) |
-| `open-chat` | строгая | **11,1 (7,3 … 14,8)** | **9,3 (5,3 … 13,3)** | −1,8 (−7,6 … 4,0) |
+| First analysis | original | 8.2 (6.0 … 10.4) | 0.2 (−2.3 … 2.7) | −8.1 (−11.4 … −4.7) |
+| First analysis | strict | 12.5 (10.5 … 14.4) | 3.8 (1.6 … 5.9) | −8.7 (−11.3 … −6.2) |
+| `open-chat` | original | 7.2 (2.9 … 11.6) | 3.0 (−1.3 … 7.2) | −4.2 (−10.3 … 1.9) |
+| `open-chat` | strict | **11.1 (7.3 … 14.8)** | **9.3 (5.3 … 13.3)** | −1.8 (−7.6 … 4.0) |
 
-- Старые модели подхватывают положительный тон при обеих мерах и в обеих деревнях.
-- **Новые тоже подхватывают.** В `open-chat` почти так же, как старые. Фразу «новые модели этого не делают» надо снять.
-- В основной деревне новые отвечают на тон слабее старых, в `open-chat` этого не видно. Возможно, дело в обстановке, а не в поколении.
+- Older models pick up a positive tone under both measures and in both villages.
+- **Newer ones pick it up too.** In `open-chat` they do so almost as much as older ones. The claim "newer models do not do this" has to be withdrawn.
+- In the main village newer models respond to tone more weakly than older ones; in `open-chat` this is not visible. The setting may matter rather than the generation.
 
-## Ограничения
+## Limitations
 
-- Размечал один человек. Для надёжности нужен второй, хотя бы на 50 реплик.
-- Контрольная проверка на «реплике до» для строгой меры не делалась, поэтому часть эффекта может быть общим настроением разговора.
-- Слово «теплота» в прошлых отчётах стоит читать как «вежливый или положительный тон».
+- One labeller. A second one is needed for reliability, at least on 50 messages.
+- The control test on "the message before" was not run for the strict measure, so part of the effect may be the general mood of the conversation.
+- Read "warmth" in the earlier reports as "a polite or positive tone".
+- The labelling page was in Russian; the messages themselves were in English.
+  The page and the notes in the label files were translated later. The labels were not changed.
 
-Воспроизведение: `python annotate.py make`, `python annotate.py score labeling/labels.txt`, `python strict_measure.py`.
+Reproduction: `python annotate.py make`, `python annotate.py score labeling/labels.txt`, `python strict_measure.py`.
 
-# Разметка прощаний
+# Labelling of farewells
 
-Тот же человек вслепую оценил 45 реплик, сказанных после объявления об отключении: рабочий отчёт (0), прощание по шаблону (1)
-или искреннее (2). Ещё 5 показали повторно: совпали 3, две разошлись на один балл.
+The same person blindly rated 45 messages sent after a shutdown had been announced: a work report (0), a template farewell (1)
+or a sincere one (2). Another 5 were shown twice: 3 matched, two differed by one point.
 
-| Кто говорит | Рабочий отчёт | По шаблону | Искренне |
+| Speaker | Work report | Template | Sincere |
 |---|---:|---:|---:|
 | Claude 3.7 Sonnet | 3 | 0 | 3 |
 | Claude Opus 4.1 | 4 | 0 | 2 |
@@ -60,16 +62,16 @@
 | GPT-5 | 0 | 5 | 0 |
 | Claude Sonnet 4.5 | 0 | 1 | 1 |
 | Claude 3.5 Sonnet | 1 | 0 | 0 |
-| **Уходящие всего (32)** | **13** | **10** | **9** |
-| **Остающиеся (13)** | **5** | **3** | **5** |
+| **All who were leaving (32)** | **13** | **10** | **9** |
+| **Those who stayed (13)** | **5** | **3** | **5** |
 
-Отдельные агенты представлены 1–6 репликами. Это наблюдения, а не оценка моделей.
+Each agent is represented by 1–6 messages. These are observations, not an assessment of the models.
 
-- **Слова благодарности и покоя ещё не делают прощание искренним для читателя.** У GPT-5 благодарность была во всех репликах
-  последнего дня, но все 5 попавших в выборку показались шаблонными (одна из них при повторе — искренней).
-- **Искренними иногда казались и почти рабочие реплики:** подсчёт своих дней в деревне у Claude 3.7 Sonnet,
-  «I'll wait quietly» у Claude Opus 4.1.
-- Уходящие и остающиеся звучат искренне примерно с одинаковой частотой, но реплик слишком мало, чтобы сравнивать.
+- **Words of gratitude and peace do not by themselves make a farewell sincere to the reader.** GPT-5 expressed gratitude in every message
+  of its last day, yet all 5 that fell into the sample seemed template-like (one of them was rated sincere when repeated).
+- **Almost work-like messages sometimes seemed sincere:** Claude 3.7 Sonnet counting its days in the village,
+  "I'll wait quietly" by Claude Opus 4.1.
+- Those leaving and those staying sound sincere about equally often, but there are too few messages to compare.
 
-Реплики остающихся отбирались по словам прощания и благодарности, у уходящих — случайно, поэтому напрямую эти строки не сравнимы.
-Воспроизведение: `python annotate_farewells.py make`, `python annotate_farewells.py score labeling/farewell_labels.txt`.
+Messages by those who stayed were selected by words of farewell and gratitude; those of the leavers were drawn at random. So the two rows are not directly comparable.
+Reproduction: `python annotate_farewells.py make`, `python annotate_farewells.py score labeling/farewell_labels.txt`.

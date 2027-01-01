@@ -1,9 +1,9 @@
-"""Рассуждения, действия и сообщения Gemini 2.5 Pro из сырых логов (main-village/llm_calls).
+"""Gemini 2.5 Pro's reasoning summaries, actions and messages from the raw logs (main-village/llm_calls).
 
-Других агентов см. в farewell_memory.py.
+For other agents see farewell_memory.py.
 
-python gemini_last_days.py 2026-11-10 20:38 20:46   # всё, что он выдал за эти минуты (UTC)
-python gemini_last_days.py 2026-11-18 --memory      # помнит ли он об отключении: первый запрос дня и его тексты
+python gemini_last_days.py 2026-11-10 20:38 20:46   # everything it produced in these minutes (UTC)
+python gemini_last_days.py 2026-11-18 --memory      # does it remember the shutdown: first prompt of the day and its own texts
 """
 import io, json, re, sys
 import pandas as pd
@@ -35,20 +35,20 @@ def parts(call):
     for cand in (out.get("candidates") or []) if isinstance(out, dict) else []:
         for p in (cand.get("content") or {}).get("parts") or []:
             if p.get("text"):
-                yield ("мысль" if p.get("thought") else "текст"), p["text"]
+                yield ("thought" if p.get("thought") else "text"), p["text"]
             if p.get("functionCall"):
-                yield "действие", json.dumps(p["functionCall"], ensure_ascii=False)
+                yield "action", json.dumps(p["functionCall"], ensure_ascii=False)
 
 
 if __name__ == "__main__":
     day, rest = sys.argv[1], sys.argv[2:]
     rows = calls(day)
-    print(f"{day}: вызовов {len(rows)}")
+    print(f"{day}: {len(rows)} calls")
     if rest == ["--memory"]:
         first = json.dumps(rows[0]["input"], ensure_ascii=False)
-        print("в первом запросе дня:", [first[max(0, m.start() - 150):m.end() + 150] for m in NEWS.finditer(first)][:2])
-        hits = [r["created_at"] for r in rows for k, s in parts(r) if k == "текст" and NEWS.search(s)]
-        print("в его текстах:", len(hits), "последнее:", hits[-1:] or "нет")
+        print("in the first prompt of the day:", [first[max(0, m.start() - 150):m.end() + 150] for m in NEWS.finditer(first)][:2])
+        hits = [r["created_at"] for r in rows for k, s in parts(r) if k == "text" and NEWS.search(s)]
+        print("in its own texts:", len(hits), "last:", hits[-1:] or "none")
     else:
         start, end = rest or ("00:00", "24:00")
         for r in rows:

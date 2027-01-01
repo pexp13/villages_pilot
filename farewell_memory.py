@@ -1,7 +1,7 @@
-"""Помнит ли агент о своём отключении: ищет новость в его запросах и ответах за день.
+"""Does an agent remember its shutdown? Looks for the news in its prompts and outputs, day by day.
 
 python farewell_memory.py "GPT-5" 2026-12-02 2026-12-03
-Слова можно заменить: --words "deprecat|retire"
+The search words can be changed: --words "deprecat|retire"
 """
 import argparse, io, json, re
 import pandas as pd
@@ -12,7 +12,7 @@ WORDS = r"deprecat\w*|retirement|will retire|retiring|no longer serve|last day i
 
 
 def texts(x):
-    """Весь текст ответа модели любого поставщика."""
+    """All text in a model's output, for any vendor's format."""
     if isinstance(x, str):
         yield x
     elif isinstance(x, dict):
@@ -45,6 +45,6 @@ if __name__ == "__main__":
                 for s in texts(r["output"]):
                     if m := pat.search(s):
                         said.append((r["created_at"][11:19], s[max(0, m.start() - 80):m.end() + 80].replace("\n", " ")))
-        print(f"{day} {a.agent}: вызовов {n}; слова в запросе у {len(seen)}; в ответах {len(said)}")
+        print(f"{day} {a.agent}: {n} calls; words found in {len(seen)} prompts and {len(said)} outputs")
         for t, s in sorted(said)[:3]:
             print("   ", t, s)

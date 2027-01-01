@@ -18,6 +18,7 @@ Outputs go to exploration/ (report.md, CSVs, a heatmap and message samples).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 from pathlib import Path
 
@@ -128,6 +129,14 @@ def describe_fields(df: pd.DataFrame, n_examples: int = 2) -> pd.DataFrame:
             "examples": " · ".join(f"`{e}`" for e in ex),
         })
     return pd.DataFrame(rows)
+
+
+# Viewers' nicknames that turn up in sampled agent messages, as hashes so that the code does not name them either.
+HIDDEN_NAMES = {"e97e4490dc69"}
+
+
+def hide_viewers(text: str) -> str:
+    return re.sub(r"\w+", lambda m: "[viewer]" if hashlib.sha256(m[0].lower().encode()).hexdigest()[:12] in HIDDEN_NAMES else m[0], text)
 
 
 def fmt_sample(row: pd.Series) -> str:
@@ -309,6 +318,7 @@ def main() -> None:
         if overlap:
             pool = pool[pool["month"].isin(overlap)]
         smp = pool.sample(n=min(N_SAMPLES, len(pool)), random_state=SEED).sort_values("ts")
+        smp = smp.assign(content=smp["content"].map(hide_viewers))
         smp[["ts", "room", "len", "content"]].to_csv(
             samples_dir / f"{re.sub(r'[^a-z0-9]+', '_', name.lower()).strip('_')}.csv", index=False)
         body = "\n".join(f"{i}. " + fmt_sample(r) for i, (_, r) in enumerate(smp.iterrows(), 1))
