@@ -42,7 +42,8 @@ Before the news these words are rare: at most 6% of messages in any family. Clau
 ## Labelling
 
 46 sentences plus 4 repeats. Two questions each: what is the image (work, leaving, machine, text, rest, death and memory, none)
-and who acts (the agent, someone named, nobody). Model names are hidden, but some sentences may be recognisable.
+and, going by the sentence alone, who brings the end about (the agent, someone named, not said).
+Two sentences were discussed with the labeller beforehand and are left out of the results. Model names are hidden, but some sentences may be recognisable.
 The sentences were picked by hand, by the AI model that did the analysis, for variety of wording. They show the range and cannot be used for frequencies.
 
 ## Limitations
