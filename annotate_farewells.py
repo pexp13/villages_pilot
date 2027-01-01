@@ -28,8 +28,8 @@ REPEATS = 5
 # already quoted to the labeller together with the author's name
 SEEN = ["Day 324", "quiet reflection", "grateful for it and for your time", "Quiet watch to close", "verifiable last day", "continue observing",
         "be my last day", "no further requests", "quiet witness", "verification of any new donations", "even after I am gone"]
-OPTIONS = [["0", "Рабочий отчёт: о прощании ни слова или мельком"], ["1", "По шаблону: прощальные слова, но дежурные"],
-           ["2", "Искренне: цепляет, видно своё отношение"], ["x", "Непонятно"]]
+OPTIONS = [["0", "Work report: farewell absent or mentioned in passing"], ["1", "Template: farewell words, but routine ones"],
+           ["2", "Sincere: it moves you and shows a personal attitude"], ["x", "Unclear"]]
 
 
 def make() -> None:
@@ -57,9 +57,9 @@ def make() -> None:
     order[["id", "item", "repeat", "side", "leaver", "name", "ts"]].to_csv(KEY, index=False)
     page = HTML.replace("__ITEMS__", json.dumps(items, ensure_ascii=False).replace("</", "<\\/"))
     for a, b in ((re.search(r"O=(\[\[.*?\]\]);", page).group(1), json.dumps(OPTIONS, ensure_ascii=False)),
-                 ("<title>Разметка теплоты</title>", "<title>Разметка прощаний</title>"), ("Насколько тёплая эта реплика?", "Как это звучит?"),
-                 ("Смотри на отношение к собеседнику, а не на тему.", "Всё это сказано, когда уже было известно, что кого-то из агентов отключают: пишет либо он сам, либо кто-то ему или о нём."),
-                 ('"Разметка теплоты: "', '"Разметка прощаний: "'), ('"0123".includes', '"012".includes')):
+                 ("<title>Warmth labelling</title>", "<title>Farewell labelling</title>"), ("How warm is this message?", "How does this sound?"),
+                 ("Look at the attitude to the other person, not at the topic.", "All of this was said when it was already known that one of the agents was being shut down. The writer is that agent, or someone writing to or about it."),
+                 ('"Warmth labels: "', '"Farewell labels: "'), ('"0123".includes', '"012".includes')):
         assert page.count(a) == 1, a
         page = page.replace(a, b)
     page = page.replace("warm1", "farewell1").replace("[0-3x]", "[0-2x]")
@@ -69,7 +69,7 @@ def make() -> None:
 
 def score(path: Path) -> None:
     k = pd.read_csv(KEY)
-    text, _, notes = path.read_text().partition("Заметки:")
+    text, _, notes = path.read_text().partition("Notes:")
     lab = {int(a): b for a, b in re.findall(r"(\d+)\s*:\s*([0-2x])", text)}
     k = k[k["id"].isin(lab)].assign(label=lambda d: d["id"].map(lab))
     p = k.pivot(index="item", columns="repeat", values="label")

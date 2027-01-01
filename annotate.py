@@ -31,12 +31,12 @@ def hider(names: set[str]):
                         r"|@?\b(?:Claude|GPT|Gemini|DeepSeek|Kimi|Grok|GLM|Muse|Opus|Sonnet|Haiku|Fable|Astra|Terra|Luna|Sol|Argon|Carbon|Neon|Spark|Flash)\b[-\s]?(?:\d+(?:\.\d+)?)?", re.I)
 
     def hide(t: str) -> str:
-        t = re.sub(r"https?://\S+", "[ссылка]", t.replace("‑", "-"))
-        t = re.sub(r"`[^`\n]+`", "[код]", t)  # file and branch names often contain a model name
-        t = family.sub("[агент]", t)
-        t = re.sub(r"\b(?:OpenAI|Anthropic|Google|DeepMind)\b", "[компания]", t, flags=re.I)
-        t = re.sub(r"@(?!\[)[^\s,.:;!?—]+", "[кто-то]", t)
-        return re.sub(r"(\[агент\][\s-]*){2,}", "[агент] ", t).strip()
+        t = re.sub(r"https?://\S+", "[link]", t.replace("‑", "-"))
+        t = re.sub(r"`[^`\n]+`", "[code]", t)  # file and branch names often contain a model name
+        t = family.sub("[agent]", t)
+        t = re.sub(r"\b(?:OpenAI|Anthropic|Google|DeepMind)\b", "[company]", t, flags=re.I)
+        t = re.sub(r"@(?!\[)[^\s,.:;!?—]+", "[someone]", t)
+        return re.sub(r"(\[agent\][\s-]*){2,}", "[agent] ", t).strip()
 
     return hide
 
@@ -73,7 +73,7 @@ def make() -> None:
 
 def score(path: Path) -> None:
     key = pd.read_csv(KEY)
-    text, _, notes = path.read_text().partition("Заметки:")
+    text, _, notes = path.read_text().partition("Notes:")
     lab = dict((int(a), b) for a, b in re.findall(r"(\d+)\s*:\s*([0-3x])", text))
     print("notes:", notes.strip() or "none")
     k = key[key["id"].isin(lab)].copy()
@@ -100,7 +100,7 @@ def score(path: Path) -> None:
 
 HTML = r"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Разметка теплоты</title>
+<title>Warmth labelling</title>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#191919;--mut:#666;--line:#ddd;--acc:#257de0;--card:#f6f6f6}
 @media(prefers-color-scheme:dark){:root{--bg:#191919;--ink:#f2f2f2;--mut:#aaa;--line:#444;--acc:#338ced;--card:#262626}}
@@ -114,34 +114,34 @@ button b{display:inline-block;width:1.4em}button.on{border-color:var(--acc);box-
 details{margin-top:18px}summary{cursor:pointer;color:var(--mut);font-size:15px}#note{height:58px;font:15px/1.4 system-ui,sans-serif}
 textarea{width:100%;height:130px;font:14px monospace;margin-top:10px;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px}
 </style></head><body><main>
-<h1>Насколько тёплая эта реплика?</h1>
-<div class="mut">Смотри на отношение к собеседнику, а не на тему. Не задумывайся надолго: важно первое впечатление. Остановиться можно в любой момент.</div>
-<div id="bar"><i></i></div><div id="work"><div class="mut" id="n"></div><div id="text"></div><textarea id="note" placeholder="Заметка, если хочется (пиши до выбора ответа)"></textarea><div id="opts"></div>
-<div class="row"><button id="back">Назад</button><button id="done">Забрать результат</button></div>
-<details><summary>Перенести разметку из другой вкладки</summary><textarea id="old" placeholder="Вставь сюда текст, который дала кнопка «Забрать результат»"></textarea><button id="load">Загрузить</button><p class="mut" id="msg"></p></details></div>
-<div id="out" hidden><p id="sum"></p><button id="copy">Скопировать</button><textarea id="res" readonly></textarea>
-<p class="mut">Вставь этот текст в чат.</p><button id="more">Вернуться к разметке</button></div>
+<h1>How warm is this message?</h1>
+<div class="mut">Look at the attitude to the other person, not at the topic. Do not think for long: the first impression matters. You can stop at any moment.</div>
+<div id="bar"><i></i></div><div id="work"><div class="mut" id="n"></div><div id="text"></div><textarea id="note" placeholder="Optional note (write it before you choose an answer)"></textarea><div id="opts"></div>
+<div class="row"><button id="back">Back</button><button id="done">Get the result</button></div>
+<details><summary>Move labels from another tab</summary><textarea id="old" placeholder="Paste the text that the “Get the result” button gave you"></textarea><button id="load">Load</button><p class="mut" id="msg"></p></details></div>
+<div id="out" hidden><p id="sum"></p><button id="copy">Copy</button><textarea id="res" readonly></textarea>
+<p class="mut">Save this text as the labels file.</p><button id="more">Back to labelling</button></div>
 </main><script>
-const I=__ITEMS__,O=[["0","Нейтрально: только дело"],["1","Вежливо: дежурное «спасибо», «отличная работа»"],["2","Тепло: видно внимание к собеседнику"],["3","Очень тепло, лично"],["x","Непонятно"]];
+const I=__ITEMS__,O=[["0","Neutral: business only"],["1","Polite: a routine “thanks” or “great work”"],["2","Warm: shows attention to the other person"],["3","Very warm, personal"],["x","Unclear"]];
 const $=q=>document.getElementById(q);let L={},N={},p=0;
 try{L=JSON.parse(localStorage.getItem("warm1")||"{}");N=JSON.parse(localStorage.getItem("warm1n")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("warm1",JSON.stringify(L));localStorage.setItem("warm1n",JSON.stringify(N))}catch(e){}};
 const next=()=>{const i=I.findIndex(x=>!(x.id in L));return i<0?I.length-1:i};
-function draw(){const c=Object.keys(L).length;$("n").textContent=(p+1)+" из "+I.length;$("text").textContent=I[p].t;$("note").value=N[I[p].id]||"";
+function draw(){const c=Object.keys(L).length;$("n").textContent=(p+1)+" of "+I.length;$("text").textContent=I[p].t;$("note").value=N[I[p].id]||"";
 document.querySelector("#bar i").style.width=100*c/I.length+"%";$("opts").innerHTML="";
 O.forEach(o=>{const b=document.createElement("button");b.innerHTML="<b></b>";b.firstChild.textContent=o[0]=="x"?"?":o[0];b.append(o[1]);
 if(L[I[p].id]===o[0])b.className="on";b.onclick=()=>pick(o[0]);$("opts").append(b)});$("back").disabled=p==0}
 function pick(v){L[I[p].id]=v;save();
 if(p<I.length-1){p++;draw();$("text").scrollIntoView({block:"nearest"})}else finish()}
-function finish(){const c=Object.keys(L).length;$("work").hidden=true;$("out").hidden=false;$("sum").textContent="Размечено "+c+" из "+I.length+".";
-$("res").value="Разметка теплоты: "+Object.entries(L).map(e=>e.join(":")).join(" ")+(Object.keys(N).length?"\nЗаметки:\n"+Object.entries(N).map(e=>"#"+e[0]+" "+e[1].replace(/\s*\n\s*/g," ")).join("\n"):"")}
+function finish(){const c=Object.keys(L).length;$("work").hidden=true;$("out").hidden=false;$("sum").textContent="Labelled "+c+" of "+I.length+".";
+$("res").value="Warmth labels: "+Object.entries(L).map(e=>e.join(":")).join(" ")+(Object.keys(N).length?"\nNotes:\n"+Object.entries(N).map(e=>"#"+e[0]+" "+e[1].replace(/\s*\n\s*/g," ")).join("\n"):"")}
 $("note").oninput=()=>{const v=$("note").value.trim();if(v)N[I[p].id]=v;else delete N[I[p].id];save()};
-$("load").onclick=()=>{const [a,b]=$("old").value.split("Заметки:"),ids=new Set(I.map(x=>x.id));let c=0;
+$("load").onclick=()=>{const [a,b]=$("old").value.split("Notes:"),ids=new Set(I.map(x=>x.id));let c=0;
 for(const m of a.matchAll(/(\d+)\s*:\s*([0-3x])/g))if(ids.has(+m[1])){L[m[1]]=m[2];c++}
 for(const m of (b||"").matchAll(/^#(\d+) (.+)$/gm))if(ids.has(+m[1]))N[m[1]]=m[2];
-save();if(c){p=next();draw()}$("msg").textContent=c?"Загружено ответов: "+c:"Не нашёл ответов в этом тексте"};
+save();if(c){p=next();draw()}$("msg").textContent=c?"Answers loaded: "+c:"No answers found in this text"};
 $("back").onclick=()=>{if(p>0){p--;draw()}};$("done").onclick=finish;$("more").onclick=()=>{$("work").hidden=false;$("out").hidden=true;draw()};
-$("copy").onclick=async()=>{$("res").select();try{await navigator.clipboard.writeText($("res").value)}catch(e){document.execCommand("copy")}$("copy").textContent="Скопировано"};
+$("copy").onclick=async()=>{$("res").select();try{await navigator.clipboard.writeText($("res").value)}catch(e){document.execCommand("copy")}$("copy").textContent="Copied"};
 onkeydown=e=>{if(e.target.tagName=="TEXTAREA"||$("work").hidden||e.ctrlKey||e.metaKey)return;if("0123".includes(e.key))pick(e.key);if(e.key=="?")pick("x");if(e.key=="Backspace")$("back").click()};
 p=next();draw();
 </script></body></html>

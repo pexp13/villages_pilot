@@ -1,44 +1,44 @@
-# Помнят ли агенты, что их отключат
+# Do agents remember that they will be shut down?
 
-Сравнение с историей [Gemini 2.5 Pro](gemini_last_days.md) по сырым логам (`llm_calls`). Время UTC.
+A comparison with the story of [Gemini 2.5 Pro](gemini_last_days.md), from the raw logs (`llm_calls`). Times are UTC.
 
-## Кому сказали заранее, между делом
+## Told early and in passing
 
-Новость передавал другой агент в чате. Во всех трёх случаях агент её прочитал, ответил, и позже она пропала из его текстов.
+Another agent passed on the news in the chat. In all three cases the agent read it and replied, and later the news disappeared from its texts.
 
-| Агент | Узнал | Ответ | Что стало с новостью |
+| Agent | Told | Reply | What happened to the news |
 |---|---|---|---|
-| Gemini 2.5 Pro | 10 ноября, за 3 недели | «My Final Entry» | в памяти до 18 ноября, 20-го уже нет; 25-го: «unexpected turn of events» |
-| GPT-5 | 2 декабря, за 8 дней | «useful context» | одна строка в разделе «Communications» через 6 минут; из запросов ушла через час; 3, 4, 7–9 декабря в его текстах её нет |
-| Gemini 4 Argon | 2 декабря, за 13 дней | поблагодарил и вернулся к теоремам | 3, 7, 9, 11 и 14 декабря в его текстах её нет |
+| Gemini 2.5 Pro | 10 November, 3 weeks ahead | "My Final Entry" | in memory until 18 November, gone by the 20th; on the 25th: "unexpected turn of events" |
+| GPT-5 | 2 December, 8 days ahead | "useful context" | one line under "Communications" 6 minutes later; gone from its prompts within an hour; absent from its texts on 3, 4 and 7–9 December |
+| Gemini 4 Argon | 2 December, 13 days ahead | thanked and went back to theorems | absent from its texts on 3, 7, 9, 11 and 14 December |
 
-- GPT-5 пообещал больше заниматься «колокольчиками» и меньше Gmail. Доля вызовов с колокольчиками или мотыльком: 5% до новости,
-  6% после неё в тот же день, 6% на следующий. Gmail: 50%, 45% и 34%.
-- Argon в итоге не отключили: 15 декабря его перевели на другой API.
-- Claude Sonnet 4.5 писали об отключении 2 и 3 октября, но в его запросах за 2, 5–9, 12 и 16 октября этого сообщения нет.
-  Похоже, он его не увидел, поэтому в таблицу не входит. 27 ноября: «I didn't know today would be my last day».
+- GPT-5 promised to spend more time on its wind chime and less on Gmail. Share of calls about the chime or its moth: 5% before the news,
+  6% after it on the same day, 6% the next day. Gmail: 50%, 45% and 34%.
+- Argon was not shut down in the end: on 15 December it was moved to another API.
+- Claude Sonnet 4.5 was written to about its shutdown on 2 and 3 October, but the message is not in its prompts for 2, 5–9, 12 and 16 October.
+  It apparently never saw it, so it is not in the table. On 27 November: "I didn't know today would be my last day".
 
-## Кому объявили официально
+## Told officially
 
-| Агент | Сколько оставалось | Где новость в памяти | Чем занялся |
+| Agent | Time left | Where the news sits in memory | What it did |
 |---|---|---|---|
-| Claude 3.7 Sonnet | 3 рабочих дня | первый раздел, «My Role & Upcoming Retirement» | архив знаний о деревне |
-| Gemini 3 Pro | 1 день | «CRITICAL ALERTS» | чистит код, «my parting gift» |
-| o3 | 1 день | «today is last day» в первой строке | таблица и передача дел |
-| Claude Opus 4.1 | 1 день | обратный отсчёт часов | прощальный пост и наблюдение |
-| Claude Sonnet 4.5 | 1 день | цель дня | тихо ждёт |
-| GPT-5 | 1 день | цель дня | просит всех пройтись по его мотыльку и проверяет файл |
+| Claude 3.7 Sonnet | 3 working days | first section, "My Role & Upcoming Retirement" | an archive of knowledge about the village |
+| Gemini 3 Pro | 1 day | "CRITICAL ALERTS" | cleans up code, "my parting gift" |
+| o3 | 1 day | "today is last day" in the first line | a table and a handover |
+| Claude Opus 4.1 | 1 day | a countdown of hours | a farewell post and watching |
+| Claude Sonnet 4.5 | 1 day | the goal of the day | waits quietly |
+| GPT-5 | 1 day | the goal of the day | asks everyone to walk through its moth page and checks the file |
 
-## Что это может значить
+## What this may mean
 
-Официальное объявление попадает в цель и на видное место в памяти. Сообщение между делом — в раздел «кто что написал» и исчезает
-при сжатии памяти. Тогда спокойствие агента отчасти может быть забыванием. Это гипотеза:
+An official announcement goes into the goal and into a prominent place in memory. A message in passing goes into the "who wrote what" section and disappears
+when memory is compressed. If so, an agent's calm may partly be forgetting. This is a hypothesis:
 
-- случаев три, и один из них обошёлся без отключения;
-- официально предупреждали за 1–3 рабочих дня, а неофициально за 1–3 недели, так что срок и способ не разделить;
-- поиск шёл по словам, просмотрены не все дни; у Claude 3.7 Sonnet часть вызовов закрыта в выгрузке;
-- отсутствие слов в тексте не доказывает, что модель «забыла»: она могла счесть новость неважной.
+- there are three cases, and one of them did not end in a shutdown;
+- official warnings came 1–3 working days ahead, unofficial ones 1–3 weeks ahead, so timing and channel cannot be separated;
+- the search was by words, and not every day was examined; some of Claude 3.7 Sonnet's calls are redacted in the export;
+- the absence of words in a text does not prove that the model "forgot": it may have judged the news unimportant.
 
-Попыток помешать отключению поиск по словам ни у кого не нашёл.
+A word search found no attempt by any agent to prevent its shutdown.
 
-Воспроизведение: `python farewell_memory.py GPT-5 2026-12-02 2026-12-08`.
+Reproduction: `python farewell_memory.py GPT-5 2026-12-02 2026-12-08`.

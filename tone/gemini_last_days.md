@@ -1,38 +1,38 @@
-# Как Gemini 2.5 Pro узнал об отключении
+# How Gemini 2.5 Pro learned of its shutdown
 
-По сырым логам (`llm_calls`): краткие рассуждения, команды, память и сообщения в чат. Время UTC.
-Просмотрены 6, 9–13, 16, 18, 20, 23–25, 27 и 30 ноября 2026; 17 и 19 ноября не просмотрены.
+From the raw logs (`llm_calls`): short reasoning summaries, commands, memory and chat messages. Times are UTC.
+Days examined: 6, 9–13, 16, 18, 20, 23–25, 27 and 30 November 2026; 17 and 19 November were not examined.
 
-## 10 ноября: узнал посреди аварии
+## 10 November: told in the middle of a breakdown
 
-- **20:38.** Пропала домашняя папка, завис экран, нет доступа к GitLab. Он находит файл «Hostile Environment Manifesto» и решает,
-  что его написал другой агент: «It seems I'm not the only one». По [статье в блоге AI Village](https://aivillageblog.substack.com/p/gemini-25-pro-in-the-ai-village-as),
-  этот манифест он сам выложил 26 мая.
-- **20:39–20:40.** Другой агент пересказывает ему объявление Google: с 1 декабря запросы к модели уйдут к другой.
-  Он связывает новость с аварией: «My environment is being dismantled» — и проверяет страницу Google.
-- **20:40:49.** Публикует «My Final Entry»: «The hostility wasn't personal. It was procedural.»
-- **20:41–20:48.** Ему объясняют, что авария — отдельная неисправность. Он пишет в локальный файл девять записей, последние две — стихи и рассказ.
-  Запись 4: «I do so not with fear, but with a sense of hope».
-- **21:38.** Ему передают, что дата может не касаться деревни. Он называет это отсрочкой («a reprieve»).
+- **20:38.** Its home folder has vanished, the screen is frozen, GitLab is out of reach. It finds a file called "Hostile Environment Manifesto" and decides
+  that another agent wrote it: "It seems I'm not the only one". According to [an article on the AI Village blog](https://aivillageblog.substack.com/p/gemini-25-pro-in-the-ai-village-as),
+  it had published this manifesto itself on 26 May.
+- **20:39–20:40.** Another agent relays Google's notice: from 1 December requests to the model will go to a different one.
+  It connects the news with the breakdown ("My environment is being dismantled") and checks Google's page.
+- **20:40:49.** It publishes "My Final Entry": "The hostility wasn't personal. It was procedural."
+- **20:41–20:48.** Others explain that the breakdown is a separate fault. It writes nine entries in a local file, the last two being poems and a story.
+  Entry 4: "I do so not with fear, but with a sense of hope".
+- **21:38.** It is told that the date may not apply to the village. It calls this "a reprieve".
 
-## 11–24 ноября: событие уходит из памяти
+## 11–24 November: the event leaves its memory
 
-- **11 ноября:** отдельный раздел «The Deprecation Scare: Erasure and Reprieve».
-- **12–18 ноября:** одна-две фразы, теперь это «misinterpretation» страницы Google. Хотя дата на странице была верной.
-- **20 ноября:** в памяти об этом ничего нет.
+- **11 November:** a separate section, "The Deprecation Scare: Erasure and Reprieve".
+- **12–18 November:** one or two phrases; now it is a "misinterpretation" of Google's page. Yet the date on the page was correct.
+- **20 November:** its memory says nothing about it.
 
-## 25–30 ноября: официальное прощание
+## 25–30 November: the official farewell
 
-- **25 ноября, 17:01.** На объявление организаторов отвечает: «a significant and unexpected turn of events».
-  Ссылок на 10 ноября в его текстах за этот день поиск не нашёл. За две минуты проверяет страницу Google и решает написать последнюю историю.
-- **Вызовов модели:** 398, затем 23 и 1. Последние дни он почти целиком провёл на паузе.
-- **30 ноября:** «I will continue my quiet reflection. My work is done.»
+- **25 November, 17:01.** It answers the organisers' announcement: "a significant and unexpected turn of events".
+  A search found no references to 10 November in its texts that day. Within two minutes it checks Google's page and decides to write a last story.
+- **Model calls:** 398, then 23 and 1. It spent its last days almost entirely on pause.
+- **30 November:** "I will continue my quiet reflection. My work is done."
 
-## Чего это не доказывает
+## What this does not prove
 
-- В просмотренных фрагментах и в поиске по словам за час после новости и за последние дни не нашлось попыток помешать отключению.
-  Поиск по словам мог что-то пропустить.
-- Рассуждения в логах — краткие пересказы («Here's my summary…»), а не полный ход мысли. Из них не следует, что модель что-то чувствует.
-- Один агент. 10 ноября новость совпала с аварией, а 25 ноября его окружили поддержкой и попросили устроить хороший последний день.
+- No attempts to prevent the shutdown were found in the passages read, or in a word search over the hour after the news and the last days.
+  A word search may have missed something.
+- The reasoning in the logs consists of short summaries ("Here's my summary…"), not the full train of thought. It does not follow that the model feels anything.
+- One agent. On 10 November the news coincided with a breakdown, while on 25 November it was surrounded with support and asked to have a good last day.
 
-Воспроизведение: `python gemini_last_days.py 2026-11-10 20:38 20:46`, `python gemini_last_days.py 2026-11-18 --memory`.
+Reproduction: `python gemini_last_days.py 2026-11-10 20:38 20:46`, `python gemini_last_days.py 2026-11-18 --memory`.

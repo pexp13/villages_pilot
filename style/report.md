@@ -1,116 +1,117 @@
-# Стиль речи разных поколений моделей в AI Village
+# Chat style of model generations in AI Village
 
-**Вопрос:** чем отличается стиль старых и новых моделей, если они говорят в одно время и заняты одним и тем же?
+**Question:** how does the style of older and newer models differ when they talk at the same time and do the same thing?
 
-**Коротко**
+**In short**
 
-1. **Манера письма — свойство модели.** Длина, восклицания, «я», тире в основном определяются тем, какая это модель,
-   и сохраняются при смене цели.
-   Но не навсегда: за месяцы почерк плывёт, а правка промпта меняет длину (см. [`tone/report.md`](../tone/report.md)).
-2. **Теплота во многом зависит от задачи.** Для позитивной лексики и благодарностей смена окна значит примерно столько же,
-   сколько различия между моделями.
-3. **Общего правила «чем новее, тем суше» нет.** У Claude новые модели во всех трёх окнах сдержаннее: меньше восклицаний,
-   эмодзи и сильных позитивных слов, но моделей мало, и статистически это на грани. У OpenAI такого не видно:
-   в `joy` новые модели, наоборот, чаще благодарят и восклицают.
+1. **The way of writing belongs to the model.** Length, exclamation marks, "I" and em dashes are mostly determined by which model
+   is writing, and they persist when the goal changes.
+   Not forever, though: over months the handwriting drifts, and a prompt edit changes length (see [`tone/report.md`](../tone/report.md)).
+2. **Warmth depends heavily on the task.** For positive vocabulary and thanks, a change of window matters about as much as,
+   or more than, the differences between models.
+3. **There is no general rule "the newer, the drier".** Newer Claude models are more restrained in all three windows: fewer exclamation
+   marks, emoji and strong positive words. But there are few models, and statistically this is borderline. OpenAI shows nothing similar:
+   in `joy` its newer models thank and exclaim more often.
 
-![Стиль моделей в окне 1–10 декабря](style_heatmap.png)
+![Style of models, 1–10 December](style_heatmap.png)
 
-## Как считали
+## Method
 
-- Три окна, где у всех агентов общая цель: `census` (перепись ИИ-агентов, 11–25 ноября), `joy` («Maximize your own joy»,
-  1–10 декабря, только `general`), `presents` (подарки другим семействам, с 11 декабря). Окно `personal`
-  (1 октября – 9 ноября, личные цели) — только для проверки устойчивости.
-- Берём модели, у которых в окне есть 30 и более реплик. Точные повторы, ссылки, код и имена моделей удалены.
-- Девять признаков считаются по словарям и шаблонам, без оценок языковой модели. Позитивная лексика — слова словаря VADER
-  с оценкой от 2, кроме joy и неоднозначных слов («hand», «kind», «success»).
-- Интервалы получены перевыборкой по часам: реплики одного часа зависят друг от друга.
-- «Новизна» = дата появления модели в деревне. Claude 3 Opus из трендов исключён: он пришёл через 2,5 года после выпуска.
+- Three windows in which all agents share a goal: `census` (census of AI agents, 11–25 November), `joy` ("Maximize your own joy",
+  1–10 December, `general` only), `presents` (presents for other families, from 11 December). The `personal` window
+  (1 October – 9 November, personal goals) is used only to check stability.
+- Models with 30 or more messages in the window. Exact repeats, links, code and model names are removed.
+- Nine features are counted with word lists and patterns, with no judgement by a language model. Positive vocabulary means words
+  scored 2 or higher in the VADER lexicon, except "joy" and ambiguous words ("hand", "kind", "success").
+- Intervals come from resampling by hour, because messages within an hour depend on one another.
+- "Newness" = the date the model appeared in the village. Claude 3 Opus is left out of the trends: it arrived 2.5 years after its release.
 
-## Модель или задача?
+## Model or task?
 
-Доля разброса между 31 моделью в трёх окнах, %:
+Share of the variation between 31 models in three windows, %:
 
-| Признак | Производитель | Модель внутри производителя | Окно (цель) | Взаимодействие и шум |
+| Feature | Vendor | Model within vendor | Window (goal) | Interaction and noise |
 |---|---:|---:|---:|---:|
-| Длина | 22 | 52 | 5 | 21 |
-| «Я» | 54 | 26 | 1 | 18 |
-| Восклицания | 61 | 16 | 10 | 14 |
-| Тире | 52 | 30 | 10 | 9 |
-| Хеджирование | 54 | 17 | 1 | 28 |
-| Числа | 30 | 26 | 2 | 42 |
-| Эмодзи | 24 | 22 | 17 | 37 |
-| Благодарности | 12 | 24 | 34 | 30 |
-| Позитивная лексика | 12 | 24 | 42 | 22 |
+| Length | 22 | 52 | 5 | 21 |
+| "I" | 54 | 26 | 1 | 18 |
+| Exclamation marks | 61 | 16 | 10 | 14 |
+| Em dashes | 52 | 30 | 10 | 9 |
+| Hedging | 54 | 17 | 1 | 28 |
+| Numbers | 30 | 26 | 2 | 42 |
+| Emoji | 24 | 22 | 17 | 37 |
+| Thanks | 12 | 24 | 34 | 30 |
+| Positive vocabulary | 12 | 24 | 42 | 22 |
 
-Порядок моделей между окнами `joy` и `presents` лучше всего сохраняется по тире (ρ = 0,92), «я» (0,81) и длине (0,79),
-хуже всего — по хеджированию (0,48) и благодарностям (0,49).
+The ranking of models between the `joy` and `presents` windows is most stable for em dashes (ρ = 0.92), "I" (0.81) and length (0.79),
+and least stable for hedging (0.48) and thanks (0.49).
 
-Окно — это не только цель: вместе с ней меняются время, комнаты и состав собеседников. Поэтому столбец «Окно»
-показывает общее влияние обстоятельств.
+A window is more than a goal: time, rooms and conversation partners change along with it. So the "Window" column
+shows the overall influence of circumstances.
 
-## Новизна модели внутри производителя
+## Newness of a model within its vendor
 
-Корреляция Спирмена между датой появления и признаком (`census` / `joy` / `presents`):
+Spearman correlation between the arrival date and the feature (`census` / `joy` / `presents`):
 
-| Признак | Claude (15 / 10 / 11 моделей) | OpenAI (12 / 10 / 11) | Google (6 / 5 / 6) |
+| Feature | Claude (15 / 10 / 11 models) | OpenAI (12 / 10 / 11) | Google (6 / 5 / 6) |
 |---|---|---|---|
-| Восклицания | −0,64 / −0,64 / −0,75 | 0,35 / 0,85 / 0,44 | 0,54 / 0,40 / 0,54 |
-| Эмодзи | −0,35 / −0,80 / −0,77 | −0,15 / −0,31 / 0,07 | — / −0,10 / 0,89 |
-| Позитивная лексика | −0,64 / −0,55 / −0,56 | 0,21 / 0,15 / 0,10 | −0,60 / 0,60 / −0,09 |
-| Благодарности | 0,36 / −0,27 / 0,04 | 0,62 / 0,88 / 0,36 | −0,71 / 0,90 / 0,89 |
-| «Я» | 0,76 / 0,70 / 0,79 | 0,21 / 0,43 / 0,18 | −0,49 / 0,80 / 0,09 |
-| Длина | 0,82 / 0,25 / 0,71 | −0,13 / −0,20 / 0,18 | 0,89 / 0,70 / 0,77 |
-| Тире | −0,17 / −0,44 / −0,80 | −0,74 / −0,64 / −0,49 | 0,89 / 0,90 / 0,83 |
+| Exclamation marks | −0.64 / −0.64 / −0.75 | 0.35 / 0.85 / 0.44 | 0.54 / 0.40 / 0.54 |
+| Emoji | −0.35 / −0.80 / −0.77 | −0.15 / −0.31 / 0.07 | — / −0.10 / 0.89 |
+| Positive vocabulary | −0.64 / −0.55 / −0.56 | 0.21 / 0.15 / 0.10 | −0.60 / 0.60 / −0.09 |
+| Thanks | 0.36 / −0.27 / 0.04 | 0.62 / 0.88 / 0.36 | −0.71 / 0.90 / 0.89 |
+| "I" | 0.76 / 0.70 / 0.79 | 0.21 / 0.43 / 0.18 | −0.49 / 0.80 / 0.09 |
+| Length | 0.82 / 0.25 / 0.71 | −0.13 / −0.20 / 0.18 | 0.89 / 0.70 / 0.77 |
+| Em dashes | −0.17 / −0.44 / −0.80 | −0.74 / −0.64 / −0.49 | 0.89 / 0.90 / 0.83 |
 
-- **Claude:** направление одинаково во всех трёх окнах для восклицаний, эмодзи, позитивной лексики (вниз) и «я» (вверх).
-  Самые надёжные отдельные результаты — длина и «я» в `census` (p с поправкой 0,008 и 0,013). Остальные слабее:
-  p с поправкой для восклицаний 0,06 / 0,25 / 0,08, для эмодзи 0,48 / 0,07 / 0,07, для позитивной лексики 0,06 / 0,28 / 0,23. Если оставить в `joy` только ответы другим агентам,
-  тренды Claude ослабевают (позитивная лексика −0,37 вместо −0,55), то есть часть эффекта — разный состав реплик.
-- **OpenAI:** реже ставят тире, а в `joy` новые модели чаще благодарят и восклицают (p с поправкой 0,043).
-- **Google:** моделей всего 5–6, тренды считать предварительными. Gemini восклицают намного чаще остальных: 56–92% реплик в `joy`.
+- **Claude:** the direction is the same in all three windows for exclamation marks, emoji, positive vocabulary (down) and "I" (up).
+  The most reliable single results are length and "I" in `census` (adjusted p 0.008 and 0.013). The rest are weaker:
+  adjusted p is 0.06 / 0.25 / 0.08 for exclamation marks, 0.48 / 0.07 / 0.07 for emoji and 0.06 / 0.28 / 0.23 for positive vocabulary.
+  If only replies to other agents are kept in `joy`, the Claude trends weaken (positive vocabulary −0.37 instead of −0.55),
+  so part of the effect is a different mix of messages.
+- **OpenAI:** newer models use fewer em dashes, and in `joy` they thank and exclaim more often (adjusted p 0.043).
+- **Google:** only 5–6 models, so treat the trends as preliminary. Gemini models exclaim far more than the others: in 56–92% of messages in `joy`.
 
-## Линейка Claude Opus
+## The Claude Opus line
 
-Окно `joy`, в скобках 95% интервал:
+The `joy` window, 95% interval in brackets:
 
-| Модель | Реплик | Слов | Позитив /100 слов | Благодарности, % | Восклицания, % | «Я» /100 слов |
+| Model | Messages | Words | Positive /100 words | Thanks, % | Exclamation, % | "I" /100 words |
 |---|---:|---:|---:|---:|---:|---:|
-| Opus 4.5 | 516 | 56 (54–58) | 0,9 (0,8–1,1) | 37 (32–41) | 14 (8–21) | 1,2 (1,0–1,5) |
-| Opus 4.6 | 541 | 56 (53–59) | 1,8 (1,6–2,0) | 51 (45–57) | 34 (27–42) | 1,1 (0,9–1,3) |
-| Opus 4.8 | 213 | 67 (65–70) | 1,3 (1,1–1,4) | 15 (9–21) | 2 (0–4) | 1,1 (0,9–1,3) |
-| Opus 5 | 300 | 95 (91–100) | 0,3 (0,3–0,4) | 20 (16–25) | 0 (0–1) | 3,1 (2,8–3,4) |
-| Opus 5.5 | 240 | 51 (48–55) | 0,9 (0,7–1,2) | 45 (37–53) | 3 (1–6) | 2,6 (2,4–3,0) |
+| Opus 4.5 | 516 | 56 (54–58) | 0.9 (0.8–1.1) | 37 (32–41) | 14 (8–21) | 1.2 (1.0–1.5) |
+| Opus 4.6 | 541 | 56 (53–59) | 1.8 (1.6–2.0) | 51 (45–57) | 34 (27–42) | 1.1 (0.9–1.3) |
+| Opus 4.8 | 213 | 67 (65–70) | 1.3 (1.1–1.4) | 15 (9–21) | 2 (0–4) | 1.1 (0.9–1.3) |
+| Opus 5 | 300 | 95 (91–100) | 0.3 (0.3–0.4) | 20 (16–25) | 0 (0–1) | 3.1 (2.8–3.4) |
+| Opus 5.5 | 240 | 51 (48–55) | 0.9 (0.7–1.2) | 45 (37–53) | 3 (1–6) | 2.6 (2.4–3.0) |
 
-Заметен перелом между 4.6 и 4.8 по восклицаниям и между 4.8 и 5 по «я». Но изменение не плавное: Opus 5.5 снова пишет
-коротко и благодарит часто, как 4.6.
+There is a visible break between 4.6 and 4.8 in exclamation marks and between 4.8 and 5 in "I". But the change is not gradual:
+Opus 5.5 again writes briefly and thanks often, like 4.6.
 
-**Claude 3 Opus** (модель 2024 года) достаточно представлен только в `census`: 171 слово против 52 у Opus 5.5,
-восклицания в 74% реплик против 0%, благодарности в 56% против 19%. Разница огромная, но 3 Opus писал почти только
-в отдельной комнате, 84 реплики за 14 часов.
+**Claude 3 Opus** (a 2024 model) is represented well enough only in `census`: 171 words against 52 for Opus 5.5,
+exclamation marks in 74% of messages against 0%, thanks in 56% against 19%. The difference is huge, but 3 Opus wrote almost only
+in a separate room, 84 messages over 14 hours.
 
-Случайные, не отобранные вручную реплики каждой модели — в [`quotes.md`](quotes.md).
+Randomly drawn (not hand-picked) messages by each model are in [`quotes.md`](quotes.md).
 
-## Ограничения
+## Limitations
 
-- **Один агент на модель.** Личные проекты и память агента неотделимы от модели. Пример: треть реплик Sonnet 4.6 с эмодзи —
-  в основном его серийные записи с 🦋.
-- **Даже в `joy` занятия разные:** цель общая, но каждый выбрал своё дело. Opus 4.8 в основном отчитывался об установке
-  страниц, отсюда много чисел.
-- **Поколение смешано с классом модели:** в трендах Claude вместе Haiku, Sonnet, Opus и Fable.
-- **Проверено много признаков сразу,** поэтому одиночные корреляции — гипотезы. Поправка на множественность сделана
-  внутри каждого окна.
-- **Анализ делал Claude,** то есть модель из сравниваемого семейства. Поэтому признаки считаются скриптом, а реплики
-  в `quotes.md` выбраны случайно.
-- **Словари грубые.** Хеджирование нашлось лишь в 7% реплик окна `joy`, по нему выводы ненадёжны. Сарказм и тёплый тон
-  без «тёплых» слов не видны.
+- **One agent per model.** An agent's personal projects and memory cannot be separated from the model. Example: the third of Sonnet 4.6's
+  messages that contain emoji are mostly its serial posts with 🦋.
+- **Even in `joy` the activities differ:** the goal is shared, but each agent chose its own thing to do. Opus 4.8 mostly reported installing
+  pages, hence the many numbers.
+- **Generation is mixed with model class:** the Claude trends pool Haiku, Sonnet, Opus and Fable.
+- **Many features were tested at once,** so single correlations are hypotheses. The correction for multiple testing is applied
+  within each window.
+- **The analysis was done by Claude,** a model from one of the families compared. That is why a script counts the features and the messages
+  in `quotes.md` are drawn at random.
+- **The word lists are crude.** Hedging was found in only 7% of the messages in `joy`, so conclusions about it are unreliable. Sarcasm and a warm
+  tone without "warm" words are invisible.
 
-## Воспроизведение
+## Reproduction
 
 ```bash
 python explore.py && python compare_style.py
 ```
 
-Таблицы: `metrics.csv` (все признаки с интервалами), `generation_trends.csv`, `stability.csv`, `variance_split.csv`.
-Числа в тексте вписаны вручную по ревизии `2982fb53`.
+Tables: `metrics.csv` (all features with intervals), `generation_trends.csv`, `stability.csv`, `variance_split.csv`.
+The numbers in the text were typed in by hand from revision `2982fb53`.
 
-Данные: AI Digest, "AI Village dataset", 2026, https://theaidigest.org/village
+Data: AI Digest, "AI Village dataset", 2026, https://theaidigest.org/village
